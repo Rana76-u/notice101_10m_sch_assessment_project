@@ -62,3 +62,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** wired English/Bangla localization, `l10n_keys.dart`, date-format initialization, key-parity coverage, presentation string-literal checks, and a localized Bangla pump check.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/core/l10n/l10n_keys.dart`, `lib/core/l10n/localization.dart`, `lib/main.dart`, `test/core/l10n_delegates_test.dart`, `test/core/l10n_keys_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 10 — 2026-12-15 — T-012 implementation prompt
+- **Prompt (verbatim):** “Proceed with T-012 App shell.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** added the provider scope with retries disabled, localization bootstrap, single-route GoRouter shell, light/dark/system `MaterialApp.router`, app config, Riverpod debug flags, and localized placeholder screen.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/main.dart`, `lib/app/bootstrap.dart`, `lib/app/app.dart`, `lib/app/router.dart`, `lib/core/config/app_config.dart`, `lib/core/debug/debug_flags.dart`, `lib/features/notices/presentation/screens/notices_screen.dart`, `test/app/app_shell_test.dart`
+- **Human edits/rejections:** none recorded.
