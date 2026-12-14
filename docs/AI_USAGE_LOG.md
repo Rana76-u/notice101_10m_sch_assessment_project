@@ -34,3 +34,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** retried T-001 after the SDK reached 3.50.3/Dart 3.14.3, scaffolded the project, repaired the template test/imports, and completed analyze/test acceptance.
 - **Files touched:** `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `pubspec.yaml`, `pubspec.lock`, `lib/main.dart`, `test/widget_test.dart`, `analysis_options.yaml`, `.metadata`, Android scaffold files
 - **Human edits/rejections:** none recorded.
+
+## Entry 6 — 2026-12-14 — T-002 implementation prompt
+- **Prompt (verbatim):** “Proceed with T-002 Dependency + compatibility spike.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** resolved the approved dependencies, passed the Bangla/go_router/RefreshIndicator/SnackBar compatibility test, completed freezed+Riverpod code generation, and recorded resolved versions.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `docs/decisions/decision_register.md`, `pubspec.yaml`, `pubspec.lock`, `test/core/l10n_delegates_test.dart`
+- **Human edits/rejections:** none recorded.
