@@ -7,7 +7,8 @@ Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI
 
 ## Phase
 - [x] Planning & documentation (this package)
-- [ ] **Implementation — M0/T-002 complete. Next task: T-003** (`docs/planning/tasks.md`)
+- [x] M0 — Toolchain complete (T-001 through T-003)
+- [ ] **Implementation — M1 next. Next task: T-010** (`docs/planning/tasks.md`)
 
 ## Confirmed (from the brief)
 Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +

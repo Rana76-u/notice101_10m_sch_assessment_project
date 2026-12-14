@@ -41,3 +41,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** resolved the approved dependencies, passed the Bangla/go_router/RefreshIndicator/SnackBar compatibility test, completed freezed+Riverpod code generation, and recorded resolved versions.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `docs/decisions/decision_register.md`, `pubspec.yaml`, `pubspec.lock`, `test/core/l10n_delegates_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 7 — 2026-12-15 — T-003 implementation prompt
+- **Prompt (verbatim):** “Proceed with T-003 Skeleton, lints, layer rules.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** created the architecture folder skeleton, configured lint rules/generated-file exclusions, registered assets, added the layer-rule test, proved it fails on a temporary violation, and removed the violation.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `analysis_options.yaml`, `pubspec.yaml`, `test/architecture/layer_rules_test.dart`, `lib/app/.gitkeep`, `lib/core/.gitkeep`, `lib/features/notices/{domain,data,presentation}/.gitkeep`
+- **Human edits/rejections:** none recorded.

@@ -3,4 +3,12 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
 include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    always_use_package_imports: true
+    prefer_const_constructors: true
+    avoid_print: true
