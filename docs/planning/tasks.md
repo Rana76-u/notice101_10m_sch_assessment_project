@@ -23,7 +23,7 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 
 ## M1 — Foundations
 - [x] **T-010 Theme tokens.** *Deps:* T-003. *Do:* `NoticeTokens` ThemeExtension (light/dark), sizes/radii/spacing/text styles from `ui_ux_guidelines.md`; `ThemeData` builders; `context.tokens`. *Accept:* values equal the doc; no literals elsewhere. *Tests:* token snapshot test; contrast helper test (muted-on-white documented exception).
-- [ ] **T-011 Localization.** *Deps:* T-003. *Do:* wire easy_localization (en, bn), `l10n_keys.dart`, `initializeDateFormatting()`; use the provided JSON as-is (extend only if a key is missing — add to **both**). *Accept:* app shows “Notices”/“বিজ্ঞপ্তি”. *Tests:* key-parity test (en vs bn); no string literal in presentation (grep test or lint).
+- [x] **T-011 Localization.** *Deps:* T-003. *Do:* wire easy_localization (en, bn), `l10n_keys.dart`, `initializeDateFormatting()`; use the provided JSON as-is (extend only if a key is missing — add to **both**). *Accept:* app shows “Notices”/“বিজ্ঞপ্তি”. *Tests:* key-parity test (en vs bn); no string literal in presentation (grep test or lint).
 - [ ] **T-012 App shell.** *Deps:* T-010, T-011. *Do:* `main.dart`, `app/bootstrap.dart`, `app/app.dart` (`MaterialApp.router`, light/dark/system), `router.dart` (single route), `ProviderScope(retry: (c,e)=>null, overrides)`, `core/config/app_config.dart`, `core/debug/debug_flags.dart`. *Accept:* blank `NoticesScreen` placeholder renders in light and dark.
 
 ## M2 — Domain and data

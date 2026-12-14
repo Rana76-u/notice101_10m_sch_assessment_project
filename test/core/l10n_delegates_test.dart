@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:notice_101/core/l10n/l10n_keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -23,7 +24,7 @@ void main() {
                   onRefresh: () async {},
                   child: ListView(
                     children: [
-                      Text(context.tr('notices.title')),
+                      Text(context.tr(L10nKeys.noticesTitle)),
                       TextButton(
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(

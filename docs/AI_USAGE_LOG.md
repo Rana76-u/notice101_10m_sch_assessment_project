@@ -55,3 +55,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** added `NoticeTokens` for light/dark, theme builders, the `context.tokens` accessor, a WCAG contrast helper, and snapshot/contrast tests.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/core/theme/notice_tokens.dart`, `lib/core/theme/theme_data.dart`, `lib/core/theme/contrast.dart`, `test/core/theme_tokens_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 9 — 2026-12-15 — T-011 implementation prompt
+- **Prompt (verbatim):** “Proceed with T-011 Localization. [tasks.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/docs/planning/tasks.md#L26)”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** wired English/Bangla localization, `l10n_keys.dart`, date-format initialization, key-parity coverage, presentation string-literal checks, and a localized Bangla pump check.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/core/l10n/l10n_keys.dart`, `lib/core/l10n/localization.dart`, `lib/main.dart`, `test/core/l10n_delegates_test.dart`, `test/core/l10n_keys_test.dart`
+- **Human edits/rejections:** none recorded.
