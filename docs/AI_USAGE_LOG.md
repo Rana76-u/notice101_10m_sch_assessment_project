@@ -14,4 +14,23 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** `AGENTS.md`, `PROJECT_*.md`, `docs/**`, `assets/mock/notices.json`, `assets/translations/*.json`, wireframe crops. Nothing was compiled or run.
 - **Human edits:** none recorded yet.
 
-## Entry 3 — _(next prompt goes here)_
+## Entry 3 — 2026-12-14 — workspace instruction prompt
+- **Prompt (verbatim):** “Read the [AGENTS.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/AGENTS.md) file and follow the instructions.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** confirmed `AGENTS.md` was read and appended this usage-log entry.
+- **Files touched:** `docs/AI_USAGE_LOG.md`
+- **Human edits/rejections:** none recorded.
+
+## Entry 4 — 2026-12-14 — T-001 implementation prompt
+- **Prompt (verbatim):** “Read the [tasks.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/docs/planning/tasks.md) file and start implementing M0 — Toolchain; T-001 Toolchain and project creation.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** began T-001 setup and recorded the toolchain version blocker after repository baseline verification.
+- **Files touched:** `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`
+- **Human edits/rejections:** none recorded.
+
+## Entry 5 — 2026-12-14 — retry instruction
+- **Prompt (verbatim):** “Try again”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** retried T-001 after the SDK reached 3.50.3/Dart 3.14.3, scaffolded the project, repaired the template test/imports, and completed analyze/test acceptance.
+- **Files touched:** `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `pubspec.yaml`, `pubspec.lock`, `lib/main.dart`, `test/widget_test.dart`, `analysis_options.yaml`, `.metadata`, Android scaffold files
+- **Human edits/rejections:** none recorded.

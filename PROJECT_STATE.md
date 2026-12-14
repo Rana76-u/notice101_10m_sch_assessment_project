@@ -7,7 +7,7 @@ Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI
 
 ## Phase
 - [x] Planning & documentation (this package)
-- [ ] **Implementation — not started. Next task: T-001** (`docs/planning/tasks.md`)
+- [ ] **Implementation — M0/T-001 complete. Next task: T-002** (`docs/planning/tasks.md`)
 
 ## Confirmed (from the brief)
 Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +
@@ -22,10 +22,10 @@ state, 12 EN+BN notices, debug switch to fail next load/save once, light+dark, �
 - **D-17** Offline simulation uses `connectivity_plus` (needed because a mock API never touches the network).
 
 ## Blockers
-None. (No Critical blockers — see `docs/audit/documentation_audit.md`.)
+None. T-001 was retried after the SDK became compliant and completed successfully.
 
 ## Environment facts to fill in at T-001
-Flutter version: _TBD_ · Dart: _TBD_ · Resolved package versions: _TBD_ · Test device/emulator: _TBD_
+Flutter version: 3.50.3 · Dart: 3.14.3 · Resolved package versions: `material_ui` 1.13.0 · Test device/emulator: _TBD_
 
 ## Risks (top 3 — full list in register)
 R-01 `easy_localization` 3.x ↔ `material_ui` delegate mismatch (spike T-002). R-02 Riverpod auto-retry delaying the Error state.
