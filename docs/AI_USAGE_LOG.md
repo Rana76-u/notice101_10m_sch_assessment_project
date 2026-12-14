@@ -48,3 +48,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** created the architecture folder skeleton, configured lint rules/generated-file exclusions, registered assets, added the layer-rule test, proved it fails on a temporary violation, and removed the violation.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `analysis_options.yaml`, `pubspec.yaml`, `test/architecture/layer_rules_test.dart`, `lib/app/.gitkeep`, `lib/core/.gitkeep`, `lib/features/notices/{domain,data,presentation}/.gitkeep`
 - **Human edits/rejections:** none recorded.
+
+## Entry 8 — 2026-12-15 — T-010 implementation prompt
+- **Prompt (verbatim):** “Read the [AGENTS.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/AGENTS.md) Proceed with M1 — Foundations; T-010 Theme tokens.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** added `NoticeTokens` for light/dark, theme builders, the `context.tokens` accessor, a WCAG contrast helper, and snapshot/contrast tests.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/core/theme/notice_tokens.dart`, `lib/core/theme/theme_data.dart`, `lib/core/theme/contrast.dart`, `test/core/theme_tokens_test.dart`
+- **Human edits/rejections:** none recorded.

@@ -8,7 +8,7 @@ Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI
 ## Phase
 - [x] Planning & documentation (this package)
 - [x] M0 — Toolchain complete (T-001 through T-003)
-- [ ] **Implementation — M1 next. Next task: T-010** (`docs/planning/tasks.md`)
+- [ ] **Implementation — M1 foundations. T-010 complete. Next task: T-011** (`docs/planning/tasks.md`)
 
 ## Confirmed (from the brief)
 Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +
@@ -34,7 +34,7 @@ R-01 `easy_localization` 3.x ↔ `material_ui` delegate mismatch (spike T-002). 
 R-03 Emoji glyphs differ per platform (wireframe uses Apple-style emoji).
 
 ## Next recommended actions
-T-001 → T-002 → T-003, then follow milestones M1…M7 in `docs/planning/tasks.md`.
+T-010 complete; continue T-011 localization, then T-012 app shell.
 
 ## Authoritative documents
 `AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,
