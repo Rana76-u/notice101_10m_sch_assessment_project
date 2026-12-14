@@ -1,0 +1,39 @@
+# PROJECT_STATE — Notice 101
+
+_Last updated: 2026-12-14 (documentation package v1.0.0). Update this file at the end of every work session._
+
+## Current understanding
+Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI must match the wireframes exactly. Mock data only.
+
+## Phase
+- [x] Planning & documentation (this package)
+- [ ] **Implementation — not started. Next task: T-001** (`docs/planning/tasks.md`)
+
+## Confirmed (from the brief)
+Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +
+rollback + snackbar RETRY, double-tap protection, pull to refresh, skeletons, 5 s mock GET, empty/error/loading states, persisted read
+state, 12 EN+BN notices, debug switch to fail next load/save once, light+dark, ≥3 commits, analyze clean, README + AI log, screenshots + recording.
+
+## Proposed decisions awaiting owner confirmation (defaults are being followed — see register)
+- **D-11** Unread count badge sits **inside the “Unread” chip** (the wireframes show no badge anywhere).
+- **D-12** The body text of an opened notice renders **directly under the header card, outside its border** (literal reading of WF-2).
+- **D-15** On a failed save the card **collapses** back to its original unread look (literal reading of WF-3).
+- **D-08** Seed notices use full ISO-8601 timestamps anchored on `server_time = 2026-12-09T14:00:00+06:00`; 7 extra notices authored.
+- **D-17** Offline simulation uses `connectivity_plus` (needed because a mock API never touches the network).
+
+## Blockers
+None. (No Critical blockers — see `docs/audit/documentation_audit.md`.)
+
+## Environment facts to fill in at T-001
+Flutter version: _TBD_ · Dart: _TBD_ · Resolved package versions: _TBD_ · Test device/emulator: _TBD_
+
+## Risks (top 3 — full list in register)
+R-01 `easy_localization` 3.x ↔ `material_ui` delegate mismatch (spike T-002). R-02 Riverpod auto-retry delaying the Error state.
+R-03 Emoji glyphs differ per platform (wireframe uses Apple-style emoji).
+
+## Next recommended actions
+T-001 → T-002 → T-003, then follow milestones M1…M7 in `docs/planning/tasks.md`.
+
+## Authoritative documents
+`AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,
+`docs/architecture/*`, `docs/decisions/decision_register.md`, `docs/planning/tasks.md`, `docs/testing/testing_strategy.md`, `docs/agent/*`, `docs/audit/documentation_audit.md`.

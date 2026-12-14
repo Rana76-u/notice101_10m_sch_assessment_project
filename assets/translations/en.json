@@ -1,0 +1,68 @@
+{
+  "app": {
+    "title": "Notice 101"
+  },
+  "notices": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "exams": "Exams",
+    "classes": "Classes"
+  },
+  "categories": {
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "notice": {
+    "new_label": "New",
+    "attachment": "Attachment"
+  },
+  "time": {
+    "just_now": "Just now",
+    "minutes_ago": "{} min ago",
+    "hours_ago": "{} h ago",
+    "yesterday": "Yesterday"
+  },
+  "states": {
+    "empty": {
+      "title": "No notices yet",
+      "body": "New notices from your school show up here"
+    },
+    "error": {
+      "title": "Couldn't load notices",
+      "body": "Check your connection and try again.",
+      "retry": "Retry"
+    },
+    "caught_up": {
+      "title": "You're all caught up",
+      "body": "There are no unread notices right now."
+    }
+  },
+  "snackbar": {
+    "mark_read_failed": "Couldn't mark as read",
+    "mark_all_failed": "Couldn't mark all as read",
+    "refresh_failed": "Couldn't load notices",
+    "retry": "RETRY"
+  },
+  "a11y": {
+    "unread_count": "{} unread",
+    "unread_prefix": "Unread",
+    "read_prefix": "Read",
+    "expand_hint": "Double tap to open",
+    "collapse_hint": "Double tap to close",
+    "filters_label": "Filter notices"
+  },
+  "debug": {
+    "title": "Debug tools",
+    "hint": "Each failure switch fires once, then turns itself off.",
+    "fail_next_load": "Fail next load",
+    "fail_next_save": "Fail next save",
+    "return_empty": "Return an empty list",
+    "language": "Language",
+    "close": "Close"
+  }
+}
