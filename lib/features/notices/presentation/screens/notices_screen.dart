@@ -8,6 +8,7 @@ import 'package:notice_101/features/notices/presentation/widgets/filter_chips.da
 import 'package:notice_101/features/notices/presentation/widgets/notice_body.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_card.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notices_header.dart';
+import 'package:notice_101/features/notices/presentation/widgets/skeleton_list.dart';
 
 class NoticesScreen extends ConsumerWidget {
   const NoticesScreen({super.key});
@@ -21,6 +22,7 @@ class NoticesScreen extends ConsumerWidget {
     final visibleNotices = ref.watch(visibleNoticesProvider);
     final expandedId = ref.watch(expandedNoticeControllerProvider);
     final showDataControls = data != null && data.notices.isNotEmpty;
+    final showLoading = data == null && controllerState.isLoading;
 
     return Scaffold(
       body: SafeArea(
@@ -33,13 +35,16 @@ class NoticesScreen extends ConsumerWidget {
                 padding: EdgeInsets.only(top: context.tokens.spaceMd),
                 child: NoticesHeader(
                   unreadCount: unreadCount,
-                  showMarkAllRead: showDataControls,
+                  showMarkAllRead: showDataControls && !showLoading,
                   onMarkAllRead: () {
                     ref.read(noticesControllerProvider.notifier).markAllRead();
                   },
                 ),
               ),
-              if (showDataControls) ...[
+              if (showLoading) ...[
+                SizedBox(height: context.tokens.spaceMd),
+                const SkeletonList(),
+              ] else if (showDataControls) ...[
                 SizedBox(height: context.tokens.spaceMd),
                 FilterChips(
                   selected: filter,

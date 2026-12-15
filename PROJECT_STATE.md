@@ -1,6 +1,6 @@
 # PROJECT_STATE — Notice 101
 
-_Last updated: 2026-12-15 (T-042 complete). Update this file at the end of every work session._
+_Last updated: 2026-12-15 (T-050 complete). Update this file at the end of every work session._
 
 ## Current understanding
 Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI must match the wireframes exactly. Mock data only.
@@ -11,7 +11,8 @@ Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI
 - [x] M1 — Foundations complete (T-010 through T-012)
 - [x] M2 — Domain and data complete (T-020 through T-025)
 - [x] M3 — State complete (T-030 through T-032)
-- [ ] **Implementation — M4 UI complete. Next task: T-050** (`docs/planning/tasks.md`)
+- [x] **Implementation — M4 UI complete.**
+- [ ] **Implementation — M5 states and feedback. Next task: T-051** (`docs/planning/tasks.md`)
 
 ## Confirmed (from the brief)
 Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +
@@ -37,7 +38,7 @@ R-01 `easy_localization` 3.x ↔ `material_ui` delegate mismatch (spike T-002). 
 R-03 Emoji glyphs differ per platform (wireframe uses Apple-style emoji).
 
 ## Next recommended actions
-T-040 Header and chips, T-041 NoticeCard and body, and T-042 List screen are complete. M4 is complete; next is T-050 Skeleton. T-020 through T-025 and T-030 through T-032 passed code generation and tests, `flutter analyze`, and the full `flutter test` suite.
+T-040 Header and chips, T-041 NoticeCard and body, and T-042 List screen are complete. T-050 Skeleton is complete: a 5-row pulsing skeleton with header-only controls honors reduce-motion and stays mounted until the fake async GET completes. T-020 through T-025 and T-030 through T-032 passed code generation and tests, `flutter analyze`, and the full `flutter test` suite. Next task: T-051 Empty, caught-up, and error views.
 
 ## Authoritative documents
 `AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,

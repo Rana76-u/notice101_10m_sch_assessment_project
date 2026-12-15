@@ -153,3 +153,20 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** implemented the pinned-header notice list with filter chips, tappable accordion expansion, optimistic mark-as-read integration, 200 ms body animation, pull-to-refresh and focused widget tests.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `test/features/notices/presentation/notices_screen_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 23 — 2026-12-15 — T-050 implementation prompt
+- **Prompt (verbatim):** “<ide_selection>
+The user has the following text selected in their IDE. This may or may not be related to their request.
+File: docs/planning/tasks.md (line 47)
+```
+M5 — States and feedback (WF-3…WF-6)
+```
+</ide_selection>
+
+<current_datetime>2026-12-15T14:50:54.764+06:00</current_datetime>
+
+[AGENTS.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/AGENTS.md) [tasks.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/docs/planning/tasks.md#L47) Implement M5 — States and feedback (WF-3…WF-6); T-050 Skeleton.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** implemented the T-050 header-only loading state with five 68 dp skeleton rows, 68 dp tile and two-width bars, a 1.2 s reverse pulse that stops for reduce-motion, and a 5 s fake-async widget test proving the skeleton remains visible before data arrives.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/skeleton_list.dart`, `test/features/notices/presentation/skeleton_list_test.dart`
+- **Human edits/rejections:** none recorded.

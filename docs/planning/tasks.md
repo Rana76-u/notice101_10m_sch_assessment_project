@@ -45,7 +45,7 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 - [x] **T-042 List screen.** *Deps:* T-040, T-041. `NoticesScreen`: list (`ListView.builder`, keys), tap = expand + `markRead` (accordion D-13), `RefreshIndicator`, header/chips pinned (D-24). *Tests:* tap unread → expands, “New” gone, badge −1; tap again collapses; opening another collapses the first; pull-to-refresh calls reload.
 
 ## M5 — States and feedback (WF-3…WF-6)
-- [ ] **T-050 Skeleton.** *Deps:* T-042. `SkeletonList` + header-only variant (WF-4); pulse animation honouring reduce-motion. *Tests:* 5 rows; no chips; visible for the whole 5 s of fake async.
+- [x] **T-050 Skeleton.** *Deps:* T-042. `SkeletonList` + header-only variant (WF-4); pulse animation honouring reduce-motion. *Tests:* 5 rows; no chips; visible for the whole 5 s of fake async.
 - [ ] **T-051 Empty, caught-up, error views.** *Deps:* T-042. One `StateView` widget with three variants (WF-5, §4.4, WF-6); Retry button. *Tests:* empty when `[]`; error with Retry reloads; Unread filter at 0 shows “You're all caught up”; category-empty reuses empty copy.
 - [ ] **T-052 Snackbar feedback.** *Deps:* T-031, T-032, T-042. Listen to `noticesEffectsProvider`; floating snackbar per spec §5; RETRY calls the right action; refresh-failure variant (D-25). *Tests:* failure shows “Couldn't mark as read” + RETRY; RETRY succeeds; mark-all variant; no raw error text anywhere.
 - [ ] **T-053 Debug sheet.** *Deps:* T-023, T-042. Long-press title → sheet (localized): fail-next-load, fail-next-save, return-empty, language EN|বাং. *Accept:* switches fire once and self-reset; invisible otherwise. *Tests:* flag toggles reach the adapter; language switch changes strings.
