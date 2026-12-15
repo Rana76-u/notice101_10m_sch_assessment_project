@@ -11,6 +11,37 @@ import 'package:notice_101/features/notices/domain/repositories/notices_reposito
 import 'package:notice_101/features/notices/presentation/providers/notices_providers.dart';
 
 void main() {
+  test('offline initial load retries from loading after reconnect', () async {
+    final repository = _FakeNoticesRepository(failure: const NetworkFailure());
+    final container = ProviderContainer(
+      overrides: [noticesRepositoryProvider.overrideWithValue(repository)],
+    );
+    addTearDown(container.dispose);
+
+    await expectLater(
+      container.read(noticesControllerProvider.future),
+      throwsA(anything),
+    );
+    expect(container.read(noticesControllerProvider).hasError, isTrue);
+
+    final reconnectResult = Completer<NoticesSnapshot>();
+    repository.nextFetch = () => reconnectResult.future;
+    final reload = container.read(noticesControllerProvider.notifier).reload();
+
+    final loading = container.read(noticesControllerProvider);
+    expect(loading.isLoading, isTrue);
+    expect(loading.value, isNull);
+
+    reconnectResult.complete(_FakeNoticesRepository._snapshot);
+    await reload;
+
+    expect(container.read(noticesControllerProvider).hasValue, isTrue);
+    expect(
+      container.read(noticesControllerProvider).requireValue.notices,
+      isNotEmpty,
+    );
+  });
+
   test('a failed initial load reaches AsyncError without retrying', () async {
     final repository = _FakeNoticesRepository(failure: const NetworkFailure());
     final container = ProviderContainer(

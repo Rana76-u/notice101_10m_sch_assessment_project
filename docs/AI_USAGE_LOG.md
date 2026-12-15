@@ -221,3 +221,20 @@ T-053 Debug sheet.”
 - **Produced:** added a localized hidden debug bottom sheet behind a long-press on the Notices title, wired flag switches to Riverpod, rebuilt the app mock repository from those flags, and added fail-once consumed callbacks for load/save self-reset.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/app/di.dart`, `lib/features/notices/data/mock/mock_api_adapter.dart`, `lib/features/notices/data/repositories/notices_repository_impl.dart`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/debug_sheet.dart`, `test/features/notices/presentation/debug_sheet_test.dart`, `test/features/notices/data/mock_api_adapter_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 27 — 2026-12-15 — T-054 implementation prompt
+- **Prompt (verbatim):** “<ide_selection>
+The user has the following text selected in their IDE. This may or may not be related to their request.
+File: docs/planning/tasks.md (line 52)
+```
+T-054 Offline path.
+```
+</ide_selection>
+
+<current_datetime>2026-12-15T15:10:48.156+06:00</current_datetime>
+
+T-054 Offline path.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** added fake-probe reconnect coverage at repository and controller levels proving offline fetch becomes `NetworkFailure`, Retry reload enters Loading, and successful reconnect restores data; recorded the manual airplane-mode verification as a human action.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `test/features/notices/data/notices_repository_impl_test.dart`, `test/features/notices/presentation/notices_providers_test.dart`
+- **Human edits/rejections:** none recorded.

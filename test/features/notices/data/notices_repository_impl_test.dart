@@ -130,6 +130,10 @@ void main() {
       repository.fetchNotices(),
       throwsA(isA<NetworkFailure>()),
     );
+
+    probe.online = true;
+    final recovered = await repository.fetchNotices();
+    expect(recovered.notices, isNotEmpty);
   });
 
   test('malformed DTO response maps to DataFailure', () async {
