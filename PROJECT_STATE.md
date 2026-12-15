@@ -1,6 +1,6 @@
 # PROJECT_STATE — Notice 101
 
-_Last updated: 2026-12-15 (T-040 complete). Update this file at the end of every work session._
+_Last updated: 2026-12-15 (T-041 complete). Update this file at the end of every work session._
 
 ## Current understanding
 Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI must match the wireframes exactly. Mock data only.
@@ -11,7 +11,7 @@ Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI
 - [x] M1 — Foundations complete (T-010 through T-012)
 - [x] M2 — Domain and data complete (T-020 through T-025)
 - [x] M3 — State complete (T-030 through T-032)
-- [ ] **Implementation — M4 UI in progress. Next task: T-041** (`docs/planning/tasks.md`)
+- [ ] **Implementation — M4 UI in progress. Next task: T-042** (`docs/planning/tasks.md`)
 
 ## Confirmed (from the brief)
 Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +
@@ -37,7 +37,7 @@ R-01 `easy_localization` 3.x ↔ `material_ui` delegate mismatch (spike T-002). 
 R-03 Emoji glyphs differ per platform (wireframe uses Apple-style emoji).
 
 ## Next recommended actions
-T-040 Header and chips is complete. Next is T-041 NoticeCard and body. T-020 through T-025 and T-030 through T-032 passed code generation and tests, `flutter analyze`, and the full `flutter test` suite.
+T-040 Header and chips and T-041 NoticeCard and body are complete. Next is T-042 List screen. T-020 through T-025 and T-030 through T-032 passed code generation and tests, `flutter analyze`, and the full `flutter test` suite.
 
 ## Authoritative documents
 `AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,

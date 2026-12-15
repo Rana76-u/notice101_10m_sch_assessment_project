@@ -41,7 +41,7 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 
 ## M4 — UI (WF-1, WF-2)
 - [x] **T-040 Header and chips.** *Deps:* T-010, T-030. `NoticesHeader` (title, “Mark all read” disabled at 0 unread, long-press hook), `FilterChips` (4 chips, wrap, sizes per spec, Unread badge D-11). *Tests:* selection changes filter; badge count/hidden at 0; tap-target ≥48; layout metrics (chip height 38, header row 48).
-- [ ] **T-041 NoticeCard + body.** *Deps:* T-010, T-021. `NoticeCard` (tile+emoji, title, meta via relative time, “New”, 45 % read fade), `NoticeBody` below the card (D-12), expand animation, semantics. *Tests:* unread shows bold title + “New”; read has no “New” and opacity 0.45; expanded full opacity; tile 48×48, radius values; meta format “2 h ago · Exams” with seed data; Bangla digits in `bn`.
+- [x] **T-041 NoticeCard + body.** *Deps:* T-010, T-021. `NoticeCard` (tile+emoji, title, meta via relative time, “New”, 45 % read fade), `NoticeBody` below the card (D-12), expand animation, semantics. *Tests:* unread shows bold title + “New”; read has no “New” and opacity 0.45; expanded full opacity; tile 48×48, radius values; meta format “2 h ago · Exams” with seed data; Bangla digits in `bn`.
 - [ ] **T-042 List screen.** *Deps:* T-040, T-041. `NoticesScreen`: list (`ListView.builder`, keys), tap = expand + `markRead` (accordion D-13), `RefreshIndicator`, header/chips pinned (D-24). *Tests:* tap unread → expands, “New” gone, badge −1; tap again collapses; opening another collapses the first; pull-to-refresh calls reload.
 
 ## M5 — States and feedback (WF-3…WF-6)

@@ -139,3 +139,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** implemented the localized `NoticesHeader` and 4-chip `FilterChips` widgets, unread badge and zero-count behavior, 48 dp tap targets, 38 dp chip visuals, 48 dp header metrics, screen-level visibility controls, and focused widget/token tests.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/core/theme/notice_tokens.dart`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/notices_header.dart`, `lib/features/notices/presentation/widgets/filter_chips.dart`, `test/core/theme_tokens_test.dart`, `test/features/notices/presentation/notices_header_filter_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 21 — 2026-12-15 — T-041 implementation prompt
+- **Prompt (verbatim):** “T-041 NoticeCard + body.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** implemented the T-041 notice card and expanded body widgets with relative-time metadata, category/emoji presentation, read fade, localized Bangla content, expansion semantics and focused widget tests.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/widgets/notice_card.dart`, `lib/features/notices/presentation/widgets/notice_body.dart`, `test/features/notices/presentation/notice_card_test.dart`
+- **Human edits/rejections:** none recorded.
