@@ -90,4 +90,37 @@ void main() {
 
     expect(ratio, closeTo(3.65, 0.05));
   });
+
+  test('dark text and state tokens meet the documented contrast targets', () {
+    expect(
+      contrastRatio(NoticeTokens.dark.ink, NoticeTokens.dark.background),
+      greaterThanOrEqualTo(12),
+    );
+    expect(
+      contrastRatio(NoticeTokens.dark.muted, NoticeTokens.dark.background),
+      greaterThanOrEqualTo(7),
+    );
+    expect(
+      contrastRatio(NoticeTokens.dark.muted, NoticeTokens.dark.surface),
+      greaterThanOrEqualTo(6),
+    );
+    expect(
+      contrastRatio(NoticeTokens.dark.primary, NoticeTokens.dark.background),
+      greaterThanOrEqualTo(6),
+    );
+    expect(
+      contrastRatio(
+        NoticeTokens.dark.snackbarText,
+        NoticeTokens.dark.snackbarBg,
+      ),
+      greaterThanOrEqualTo(8),
+    );
+    expect(
+      contrastRatio(
+        NoticeTokens.dark.snackbarAction,
+        NoticeTokens.dark.snackbarBg,
+      ),
+      greaterThanOrEqualTo(5),
+    );
+  });
 }

@@ -255,3 +255,20 @@ Implement M6 — Quality; T-060 Wireframe fidelity pass. [tasks.md](file:///e%3A
 - **Produced:** completed the T-060 source and widget-fidelity pass, added a 360 dp fixed-layout metrics test for header, chip, skeleton, and state-circle measurements, recorded F-01…F-12 results and intentional proposed deviations in project state, and marked T-060 complete.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `test/features/notices/presentation/wireframe_layout_metrics_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 29 — 2026-12-16 — T-061 implementation prompt
+- **Prompt (verbatim):** “<ide_selection>
+The user has the following text selected in their IDE. This may or may not be related to their request.
+File: docs/planning/tasks.md (line 56)
+```
+T-061 Dark mode.
+```
+</ide_selection>
+
+<current_datetime>2026-12-16T00:21:15.912+06:00</current_datetime>
+
+T-061 Dark mode. #attachment:tasks.md”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** completed T-061 by retaining the D-21 dark token set, adding dark text/state contrast assertions, and adding a 360×800 dp frame-by-frame dark widget test covering list, opened, rollback, loading, empty, and error layouts; recorded verification in project state and marked the task complete.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `test/core/theme_tokens_test.dart`, `test/features/notices/presentation/dark_mode_test.dart`
+- **Human edits/rejections:** none recorded.

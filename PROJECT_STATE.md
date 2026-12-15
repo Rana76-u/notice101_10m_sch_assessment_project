@@ -1,6 +1,6 @@
 # PROJECT_STATE — Notice 101
 
-_Last updated: 2026-12-16 (T-060 complete). Update this file at the end of every work session._
+_Last updated: 2026-12-16 (T-061 complete). Update this file at the end of every work session._
 
 ## Current understanding
 Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI must match the wireframes exactly. Mock data only.
@@ -13,7 +13,7 @@ Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI
 - [x] M3 — State complete (T-030 through T-032)
 - [x] **Implementation — M4 UI complete.**
 - [x] **Implementation — M5 states and feedback complete.**
-- [ ] **M6 — Quality in progress (T-060 complete).**
+- [ ] **M6 — Quality in progress (T-060 and T-061 complete).**
 
 ## Confirmed (from the brief)
 Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +
@@ -41,6 +41,13 @@ None. T-001 was retried after the SDK became compliant and completed successfull
 - Intentional proposed deviations already recorded in `docs/decisions/decision_register.md`: unread badge inside the Unread chip (D-11), opened body outside the border (D-12), collapse on failed save (D-15), and Retry without re-expanding (D-16).
 - Human-only item: no Android emulator or 360–393 dp Android device was available in this environment, so side-by-side phone screenshots and emulator-based side-by-side crops remain a capture action for T-072. The web runner was also unavailable because web support is not configured.
 
+## T-061 dark mode
+- Dark frame coverage now pumps WF-1/WF-2/WF-3-style list, opened, rollback, WF-4 loading, WF-5 empty, and WF-6 error layouts at 360×800 dp under `ThemeMode.dark`.
+- The dark token snapshot remains unchanged because the proposed D-21 values meet the documented frame contrast targets.
+- Verified pairs: ink/background ≥12:1, muted/background ≥7:1, muted/card surface ≥6:1, primary/background ≥6:1, snackbar text/background ≥8:1, and snackbar action/background ≥5:1.
+- No dark-mode token change was required.
+- Real-device dark screenshots remain a human capture item for T-072; no Android emulator or 360–393 dp device was available.
+
 ## Environment facts to fill in at T-001
 Flutter version: 3.50.3 · Dart: 3.14.3
 Resolved packages: `material_ui` 1.13.0, `flutter_riverpod` 3.5.0, `riverpod_annotation` 4.0.8, `riverpod_generator` 4.0.10, `go_router` 18.2.0, `dio` 5.11.1, `freezed` 4.0.3, `freezed_annotation` 3.1.0, `json_serializable` 6.15.2, `build_runner` 2.17.1, `easy_localization` 3.0.8, `shared_preferences` 2.5.6, `connectivity_plus` 7.3.2, `intl` 0.20.3, `flutter_lints` 6.0.0 · Test device/emulator: _TBD_
@@ -50,7 +57,7 @@ R-01 `easy_localization` 3.x ↔ `material_ui` delegate mismatch (spike T-002). 
 R-03 Emoji glyphs differ per platform (wireframe uses Apple-style emoji).
 
 ## Next recommended actions
-T-040 Header and chips, T-041 NoticeCard and body, and T-042 List screen are complete. M5 is complete through T-054. T-060 wireframe fidelity and 360 dp layout-metrics coverage are complete; F-01…F-12 are checked, with only real-device side-by-side screenshot capture and T-072 delivery items remaining human actions. Next task: M6 T-061 Dark mode.
+T-040 Header and chips, T-041 NoticeCard and body, and T-042 List screen are complete. M5 is complete through T-054. T-060 fidelity and 360 dp layout-metrics coverage are complete, and T-061 dark-mode frame/contrast coverage is complete. No code change was needed for dark tokens. Real-device capture remains a human action for T-072. Next task: M6 T-062 Bangla pass.
 
 ## Authoritative documents
 `AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,

@@ -53,7 +53,7 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 
 ## M6 — Quality
 - [x] **T-060 Wireframe fidelity pass.** *Deps:* M5. Capture all six frames on one 360–393 dp phone; compare with `docs/reference/wireframes/*` using the F-01…F-12 checklist; fix differences; add layout-metrics tests for fixed-size elements. *Accept:* checklist all ✔ recorded in `PROJECT_STATE.md` (list any intentional deviations and why).
-- [ ] **T-061 Dark mode.** Verify every frame in dark (contrast table); fix tokens if needed.
+- [x] **T-061 Dark mode.** Verify every frame in dark (contrast table); fix tokens if needed.
 - [ ] **T-062 Bangla pass.** All frames in `bn`: no overflow/clipping, digits, weekday names, wrapping; add the Bangla font fallback only if glyphs are missing.
 - [ ] **T-063 Accessibility pass.** Semantics tree check, 1.3× text scale, tap targets, reduce motion. Fix or document exceptions (R-05).
 - [ ] **T-064 Quality gate.** `dart format --set-exit-if-changed .`, `flutter analyze` (zero issues), `flutter test`, remove dead code/TODOs, check `ignore` comments, verify no hard-coded strings/colours. Run the persistence check: mark read → fully stop the app → relaunch → state preserved.
