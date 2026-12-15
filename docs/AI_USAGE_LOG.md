@@ -187,3 +187,20 @@ T-051 Empty, caught-up, error views.”
 - **Produced:** implemented the shared localized `StateView` for empty, caught-up, and error variants; wired initial error, API empty, unread caught-up, and category-empty routing into `NoticesScreen`; and added focused widget coverage for the 116 dp circle, localized copy, and Retry callback.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/state_view.dart`, `test/features/notices/presentation/state_view_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 25 — 2026-12-15 — T-052 implementation prompt
+- **Prompt (verbatim):** “<ide_selection>
+The user has the following text selected in their IDE. This may or may not be related to their request.
+File: docs/planning/tasks.md (line 50)
+```
+T-052 Snackbar feedback.
+```
+</ide_selection>
+
+<current_datetime>2026-12-15T15:02:12.269+06:00</current_datetime>
+
+T-052 Snackbar feedback.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** added a floating localized snackbar listener for single-save, mark-all, and refresh failures; RETRY dispatches the matching controller action and replaces the previous snackbar.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/notices_feedback_listener.dart`, `test/features/notices/presentation/notices_feedback_listener_test.dart`
+- **Human edits/rejections:** none recorded.

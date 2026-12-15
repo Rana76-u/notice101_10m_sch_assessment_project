@@ -1,6 +1,6 @@
 # PROJECT_STATE — Notice 101
 
-_Last updated: 2026-12-15 (T-051 complete). Update this file at the end of every work session._
+_Last updated: 2026-12-15 (T-052 complete). Update this file at the end of every work session._
 
 ## Current understanding
 Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI must match the wireframes exactly. Mock data only.
@@ -12,7 +12,7 @@ Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI
 - [x] M2 — Domain and data complete (T-020 through T-025)
 - [x] M3 — State complete (T-030 through T-032)
 - [x] **Implementation — M4 UI complete.**
-- [ ] **Implementation — M5 states and feedback. Next task: T-052** (`docs/planning/tasks.md`)
+- [ ] **Implementation — M5 states and feedback. Next task: T-053** (`docs/planning/tasks.md`)
 
 ## Confirmed (from the brief)
 Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +
@@ -38,7 +38,7 @@ R-01 `easy_localization` 3.x ↔ `material_ui` delegate mismatch (spike T-002). 
 R-03 Emoji glyphs differ per platform (wireframe uses Apple-style emoji).
 
 ## Next recommended actions
-T-040 Header and chips, T-041 NoticeCard and body, and T-042 List screen are complete. T-050 Skeleton and T-051 Empty, caught-up, and error views are complete. The shared state view uses localized copy, 116 dp state circles, 56 dp emoji or a 44 dp warning icon, and a 40 dp Retry button. T-020 through T-025 and T-030 through T-032 passed code generation and tests, `flutter analyze`, and the full `flutter test` suite. Next task: T-052 Snackbar feedback.
+T-040 Header and chips, T-041 NoticeCard and body, and T-042 List screen are complete. T-050 Skeleton, T-051 Empty/caught-up/error views, and T-052 Snackbar feedback are complete. T-052 listens to notices effects and routes RETRY to single mark-read, mark-all, or refresh with floating localized feedback. T-020 through T-025 and T-030 through T-032 passed code generation and tests, `flutter analyze`, and the full `flutter test` suite. Next task: T-053 Debug sheet.
 
 ## Authoritative documents
 `AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,

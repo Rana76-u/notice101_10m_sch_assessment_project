@@ -8,6 +8,7 @@ import 'package:notice_101/features/notices/presentation/widgets/filter_chips.da
 import 'package:notice_101/features/notices/presentation/widgets/notice_body.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_card.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notices_header.dart';
+import 'package:notice_101/features/notices/presentation/widgets/notices_feedback_listener.dart';
 import 'package:notice_101/features/notices/presentation/widgets/skeleton_list.dart';
 import 'package:notice_101/features/notices/presentation/widgets/state_view.dart';
 
@@ -48,83 +49,89 @@ class NoticesScreen extends ConsumerWidget {
     final showStateView =
         showError || showEmpty || showCaughtUp || showCategoryEmpty;
 
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: context.tokens.spaceLg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: EdgeInsets.only(top: context.tokens.spaceMd),
-                child: NoticesHeader(
-                  unreadCount: unreadCount,
-                  showMarkAllRead: showDataControls && !showLoading,
-                  onMarkAllRead: () {
-                    ref.read(noticesControllerProvider.notifier).markAllRead();
-                  },
-                ),
-              ),
-              if (showLoading) ...[
-                SizedBox(height: context.tokens.spaceMd),
-                const SkeletonList(),
-              ] else if (showDataControls) ...[
-                SizedBox(height: context.tokens.spaceMd),
-                FilterChips(
-                  selected: filter,
-                  unreadCount: unreadCount,
-                  onSelected: (next) {
-                    ref
-                        .read(noticeFilterControllerProvider.notifier)
-                        .select(next);
-                  },
-                ),
-                SizedBox(height: context.tokens.spaceMd),
-              ],
-              if (showStateView)
-                Expanded(
-                  child: StateView(
-                    variant: showError
-                        ? StateViewVariant.error
-                        : showCaughtUp
-                        ? StateViewVariant.caughtUp
-                        : StateViewVariant.empty,
-                    onRetry: showError
-                        ? () => ref
-                              .read(noticesControllerProvider.notifier)
-                              .reload()
-                        : null,
+    return NoticesFeedbackListener(
+      child: Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: context.tokens.spaceLg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(top: context.tokens.spaceMd),
+                  child: NoticesHeader(
+                    unreadCount: unreadCount,
+                    showMarkAllRead: showDataControls && !showLoading,
+                    onMarkAllRead: () {
+                      ref
+                          .read(noticesControllerProvider.notifier)
+                          .markAllRead();
+                    },
                   ),
-                )
-              else if (data != null)
-                Expanded(
-                  child: RefreshIndicator(
-                    onRefresh: () =>
-                        ref.read(noticesControllerProvider.notifier).refresh(),
-                    child: ListView.builder(
-                      padding: EdgeInsets.zero,
-                      itemCount: visibleNotices.length,
-                      itemBuilder: (context, index) {
-                        final notice = visibleNotices[index];
-                        final isExpanded = expandedId == notice.id;
-                        return Padding(
-                          key: ValueKey('notice_list_item_${notice.id}'),
-                          padding: EdgeInsets.only(
-                            bottom: context.tokens.spaceMd,
-                          ),
-                          child: _NoticeListItem(
-                            notice: notice,
-                            serverTime: data.serverTime,
-                            serverUtcOffset: data.serverUtcOffset,
-                            isExpanded: isExpanded,
-                            onTap: () => _toggleNotice(ref, notice, expandedId),
-                          ),
-                        );
-                      },
+                ),
+                if (showLoading) ...[
+                  SizedBox(height: context.tokens.spaceMd),
+                  const SkeletonList(),
+                ] else if (showDataControls) ...[
+                  SizedBox(height: context.tokens.spaceMd),
+                  FilterChips(
+                    selected: filter,
+                    unreadCount: unreadCount,
+                    onSelected: (next) {
+                      ref
+                          .read(noticeFilterControllerProvider.notifier)
+                          .select(next);
+                    },
+                  ),
+                  SizedBox(height: context.tokens.spaceMd),
+                ],
+                if (showStateView)
+                  Expanded(
+                    child: StateView(
+                      variant: showError
+                          ? StateViewVariant.error
+                          : showCaughtUp
+                          ? StateViewVariant.caughtUp
+                          : StateViewVariant.empty,
+                      onRetry: showError
+                          ? () => ref
+                                .read(noticesControllerProvider.notifier)
+                                .reload()
+                          : null,
+                    ),
+                  )
+                else if (data != null)
+                  Expanded(
+                    child: RefreshIndicator(
+                      onRefresh: () => ref
+                          .read(noticesControllerProvider.notifier)
+                          .refresh(),
+                      child: ListView.builder(
+                        padding: EdgeInsets.zero,
+                        itemCount: visibleNotices.length,
+                        itemBuilder: (context, index) {
+                          final notice = visibleNotices[index];
+                          final isExpanded = expandedId == notice.id;
+                          return Padding(
+                            key: ValueKey('notice_list_item_${notice.id}'),
+                            padding: EdgeInsets.only(
+                              bottom: context.tokens.spaceMd,
+                            ),
+                            child: _NoticeListItem(
+                              notice: notice,
+                              serverTime: data.serverTime,
+                              serverUtcOffset: data.serverUtcOffset,
+                              isExpanded: isExpanded,
+                              onTap: () =>
+                                  _toggleNotice(ref, notice, expandedId),
+                            ),
+                          );
+                        },
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
