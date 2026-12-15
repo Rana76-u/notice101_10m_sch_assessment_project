@@ -9,6 +9,7 @@ import 'package:notice_101/features/notices/presentation/widgets/notice_body.dar
 import 'package:notice_101/features/notices/presentation/widgets/notice_card.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notices_header.dart';
 import 'package:notice_101/features/notices/presentation/widgets/skeleton_list.dart';
+import 'package:notice_101/features/notices/presentation/widgets/state_view.dart';
 
 class NoticesScreen extends ConsumerWidget {
   const NoticesScreen({super.key});
@@ -21,8 +22,31 @@ class NoticesScreen extends ConsumerWidget {
     final data = controllerState.value;
     final visibleNotices = ref.watch(visibleNoticesProvider);
     final expandedId = ref.watch(expandedNoticeControllerProvider);
-    final showDataControls = data != null && data.notices.isNotEmpty;
+    final showDataControls =
+        data != null && data.notices.isNotEmpty && !controllerState.hasError;
     final showLoading = data == null && controllerState.isLoading;
+    final showError = data == null && controllerState.hasError;
+    final showEmpty =
+        data != null &&
+        data.notices.isEmpty &&
+        !controllerState.isLoading &&
+        !controllerState.hasError;
+    final showCaughtUp =
+        data != null &&
+        filter == NoticeFilter.unread &&
+        visibleNotices.isEmpty &&
+        data.notices.isNotEmpty &&
+        !controllerState.isLoading &&
+        !controllerState.hasError;
+    final showCategoryEmpty =
+        data != null &&
+        (filter == NoticeFilter.exams || filter == NoticeFilter.classes) &&
+        visibleNotices.isEmpty &&
+        data.notices.isNotEmpty &&
+        !controllerState.isLoading &&
+        !controllerState.hasError;
+    final showStateView =
+        showError || showEmpty || showCaughtUp || showCategoryEmpty;
 
     return Scaffold(
       body: SafeArea(
@@ -57,7 +81,22 @@ class NoticesScreen extends ConsumerWidget {
                 ),
                 SizedBox(height: context.tokens.spaceMd),
               ],
-              if (data != null)
+              if (showStateView)
+                Expanded(
+                  child: StateView(
+                    variant: showError
+                        ? StateViewVariant.error
+                        : showCaughtUp
+                        ? StateViewVariant.caughtUp
+                        : StateViewVariant.empty,
+                    onRetry: showError
+                        ? () => ref
+                              .read(noticesControllerProvider.notifier)
+                              .reload()
+                        : null,
+                  ),
+                )
+              else if (data != null)
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: () =>

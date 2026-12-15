@@ -46,7 +46,7 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 
 ## M5 — States and feedback (WF-3…WF-6)
 - [x] **T-050 Skeleton.** *Deps:* T-042. `SkeletonList` + header-only variant (WF-4); pulse animation honouring reduce-motion. *Tests:* 5 rows; no chips; visible for the whole 5 s of fake async.
-- [ ] **T-051 Empty, caught-up, error views.** *Deps:* T-042. One `StateView` widget with three variants (WF-5, §4.4, WF-6); Retry button. *Tests:* empty when `[]`; error with Retry reloads; Unread filter at 0 shows “You're all caught up”; category-empty reuses empty copy.
+- [x] **T-051 Empty, caught-up, error views.** *Deps:* T-042. One `StateView` widget with three variants (WF-5, §4.4, WF-6); Retry button. *Tests:* empty when `[]`; error with Retry reloads; Unread filter at 0 shows “You're all caught up”; category-empty reuses empty copy.
 - [ ] **T-052 Snackbar feedback.** *Deps:* T-031, T-032, T-042. Listen to `noticesEffectsProvider`; floating snackbar per spec §5; RETRY calls the right action; refresh-failure variant (D-25). *Tests:* failure shows “Couldn't mark as read” + RETRY; RETRY succeeds; mark-all variant; no raw error text anywhere.
 - [ ] **T-053 Debug sheet.** *Deps:* T-023, T-042. Long-press title → sheet (localized): fail-next-load, fail-next-save, return-empty, language EN|বাং. *Accept:* switches fire once and self-reset; invisible otherwise. *Tests:* flag toggles reach the adapter; language switch changes strings.
 - [ ] **T-054 Offline path.** *Deps:* T-023, T-051. Verify offline → Error immediately; Retry after reconnect → skeleton → list. *Accept:* manual run on a device/emulator with airplane mode (record in `PROJECT_STATE.md`); automated test with a fake probe.

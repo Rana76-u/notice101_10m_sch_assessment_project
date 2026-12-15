@@ -170,3 +170,20 @@ M5 — States and feedback (WF-3…WF-6)
 - **Produced:** implemented the T-050 header-only loading state with five 68 dp skeleton rows, 68 dp tile and two-width bars, a 1.2 s reverse pulse that stops for reduce-motion, and a 5 s fake-async widget test proving the skeleton remains visible before data arrives.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/skeleton_list.dart`, `test/features/notices/presentation/skeleton_list_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 24 — 2026-12-15 — T-051 implementation prompt
+- **Prompt (verbatim):** “<ide_selection>
+The user has the following text selected in their IDE. This may or may not be related to their request.
+File: docs/planning/tasks.md (line 49)
+```
+T-051 Empty, caught-up, error views.
+```
+</ide_selection>
+
+<current_datetime>2026-12-15T14:57:25.491+06:00</current_datetime>
+
+T-051 Empty, caught-up, error views.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** implemented the shared localized `StateView` for empty, caught-up, and error variants; wired initial error, API empty, unread caught-up, and category-empty routing into `NoticesScreen`; and added focused widget coverage for the 116 dp circle, localized copy, and Retry callback.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/state_view.dart`, `test/features/notices/presentation/state_view_test.dart`
+- **Human edits/rejections:** none recorded.
