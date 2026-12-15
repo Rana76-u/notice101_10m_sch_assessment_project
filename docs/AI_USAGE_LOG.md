@@ -118,3 +118,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** added repository DI, generated Riverpod providers and a no-retry notices controller with loading/reload/refresh, filters, expanded-notice visibility, unread count and UI effects; covered loading, no-retry, refresh, reload and selectors with tests.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `docs/architecture/system_architecture.md`, `lib/app/bootstrap.dart`, `lib/app/di.dart`, `lib/core/config/provider_retry.dart`, `lib/features/notices/presentation/providers/notices_providers.dart`, generated provider/model files, `test/features/notices/presentation/notices_providers_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 18 — 2026-12-15 — T-031 implementation prompt
+- **Prompt (verbatim):** “T-031 markRead.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** implemented optimistic mark-as-read with per-notice single-flight, guarded rollback, collapse-on-failure, effects and a retryable action; added success, duplicate-call, rollback, concurrent-refresh and retry tests.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/providers/notices_providers.dart`, `test/features/notices/presentation/notices_providers_test.dart`
+- **Human edits/rejections:** none recorded.
