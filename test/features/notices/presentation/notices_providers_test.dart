@@ -248,6 +248,191 @@ void main() {
       expect(refreshed.pendingIds, isEmpty);
     },
   );
+
+  test(
+    'markAllRead updates all unread notices once and clears its pending flag',
+    () async {
+      final repository = _FakeNoticesRepository();
+      final saveResult = Completer<void>();
+      repository.nextMarkAll = (_) => saveResult.future;
+      final container = ProviderContainer(
+        overrides: [noticesRepositoryProvider.overrideWithValue(repository)],
+      );
+      addTearDown(container.dispose);
+      await container.read(noticesControllerProvider.future);
+      final controller = container.read(noticesControllerProvider.notifier);
+
+      final save = controller.markAllRead();
+
+      final optimistic = container.read(noticesControllerProvider).requireValue;
+      expect(_unreadIds(optimistic.notices), isEmpty);
+      expect(optimistic.markAllPending, isTrue);
+      expect(container.read(unreadCountProvider), 0);
+      await controller.markAllRead();
+      expect(repository.markAllCalls, 1);
+      expect(repository.markAllRequests.single, ['exam-unread']);
+
+      saveResult.complete();
+      await save;
+      final saved = container.read(noticesControllerProvider).requireValue;
+      expect(_unreadIds(saved.notices), isEmpty);
+      expect(saved.markAllPending, isFalse);
+      expect(container.read(unreadCountProvider), 0);
+
+      await controller.markAllRead();
+      expect(repository.markAllCalls, 1);
+    },
+  );
+
+  test(
+    'failed markAllRead restores only its snapshot after a refresh',
+    () async {
+      final repository = _FakeNoticesRepository();
+      final saveResult = Completer<void>();
+      repository.nextMarkAll = (_) => saveResult.future;
+      final container = ProviderContainer(
+        overrides: [noticesRepositoryProvider.overrideWithValue(repository)],
+      );
+      addTearDown(container.dispose);
+      await container.read(noticesControllerProvider.future);
+      final controller = container.read(noticesControllerProvider.notifier);
+
+      final save = controller.markAllRead();
+      final refreshedSnapshot = _FakeNoticesRepository._snapshot.copyWith(
+        notices: [
+          _FakeNoticesRepository._notice(
+            'exam-unread',
+            NoticeCategory.exams,
+            isRead: false,
+          ).copyWith(titleEn: 'Refreshed snapshot notice'),
+          _FakeNoticesRepository._notice(
+            'exam-read',
+            NoticeCategory.exams,
+            isRead: false,
+          ),
+          _FakeNoticesRepository._notice(
+            'class-read',
+            NoticeCategory.classes,
+            isRead: true,
+          ),
+          _FakeNoticesRepository._notice(
+            'late-unread',
+            NoticeCategory.general,
+            isRead: false,
+          ),
+        ],
+      );
+      repository.nextFetch = () => Future.value(refreshedSnapshot);
+      await controller.refresh();
+      expect(
+        container.read(noticesControllerProvider).requireValue.markAllPending,
+        isTrue,
+      );
+      expect(
+        _noticeById(
+          container.read(noticesControllerProvider).requireValue.notices,
+          'exam-unread',
+        ).isRead,
+        isTrue,
+      );
+
+      saveResult.completeError(const ServerFailure());
+      await save;
+
+      final restored = container.read(noticesControllerProvider).requireValue;
+      expect(restored.markAllPending, isFalse);
+      expect(_noticeById(restored.notices, 'exam-unread').isRead, isFalse);
+      expect(
+        _noticeById(restored.notices, 'exam-unread').titleEn,
+        'Refreshed snapshot notice',
+      );
+      expect(_noticeById(restored.notices, 'exam-read').isRead, isFalse);
+      expect(_noticeById(restored.notices, 'class-read').isRead, isTrue);
+      expect(_noticeById(restored.notices, 'late-unread').isRead, isFalse);
+      final effect = container.read(noticesEffectsProvider) as SaveFailed;
+      expect(effect.kind, SaveFailureKind.all);
+      expect(effect.ids, ['exam-unread']);
+      expect(container.read(unreadCountProvider), 3);
+    },
+  );
+
+  test(
+    'markAllRead excludes an in-flight single save and is single-flight',
+    () async {
+      final repository = _FakeNoticesRepository()
+        ..responseSnapshot = _FakeNoticesRepository._snapshot.copyWith(
+          notices: [
+            ..._FakeNoticesRepository._snapshot.notices,
+            _FakeNoticesRepository._notice(
+              'class-unread',
+              NoticeCategory.classes,
+              isRead: false,
+            ),
+          ],
+        );
+      final singleSaveResult = Completer<void>();
+      final allSaveResult = Completer<void>();
+      repository.nextMarkRead = (_) => singleSaveResult.future;
+      repository.nextMarkAll = (_) => allSaveResult.future;
+      final container = ProviderContainer(
+        overrides: [noticesRepositoryProvider.overrideWithValue(repository)],
+      );
+      addTearDown(container.dispose);
+      await container.read(noticesControllerProvider.future);
+      final controller = container.read(noticesControllerProvider.notifier);
+
+      final singleSave = controller.markRead('exam-unread');
+      final allSave = controller.markAllRead();
+      await controller.markAllRead();
+
+      expect(repository.markReadCalls, 1);
+      expect(repository.markAllCalls, 1);
+      expect(repository.markAllRequests.single, ['class-unread']);
+      expect(
+        container.read(noticesControllerProvider).requireValue.pendingIds,
+        contains('exam-unread'),
+      );
+
+      allSaveResult.completeError(const ServerFailure());
+      await allSave;
+      var current = container.read(noticesControllerProvider).requireValue;
+      expect(current.markAllPending, isFalse);
+      expect(_noticeById(current.notices, 'exam-unread').isRead, isTrue);
+      expect(_noticeById(current.notices, 'class-unread').isRead, isFalse);
+      expect(current.pendingIds, contains('exam-unread'));
+
+      singleSaveResult.complete();
+      await singleSave;
+      current = container.read(noticesControllerProvider).requireValue;
+      expect(_noticeById(current.notices, 'exam-unread').isRead, isTrue);
+      expect(current.pendingIds, isEmpty);
+    },
+  );
+
+  test('markAllRead is a no-op when every notice is already read', () async {
+    final repository = _FakeNoticesRepository()
+      ..responseSnapshot = _FakeNoticesRepository._snapshot.copyWith(
+        notices: [
+          for (final notice in _FakeNoticesRepository._snapshot.notices)
+            notice.copyWith(isRead: true),
+        ],
+      );
+    final container = ProviderContainer(
+      overrides: [noticesRepositoryProvider.overrideWithValue(repository)],
+    );
+    addTearDown(container.dispose);
+    await container.read(noticesControllerProvider.future);
+    final before = container.read(noticesControllerProvider).requireValue;
+
+    await container.read(noticesControllerProvider.notifier).markAllRead();
+
+    expect(repository.markAllCalls, 0);
+    expect(
+      container.read(noticesControllerProvider).requireValue,
+      same(before),
+    );
+    expect(container.read(noticesEffectsProvider), isNull);
+  });
 }
 
 class _FakeNoticesRepository implements NoticesRepository {
@@ -256,8 +441,12 @@ class _FakeNoticesRepository implements NoticesRepository {
   final NoticesFailure? failure;
   int fetchCalls = 0;
   int markReadCalls = 0;
+  int markAllCalls = 0;
+  List<List<String>> markAllRequests = [];
+  NoticesSnapshot? responseSnapshot;
   Future<NoticesSnapshot> Function()? nextFetch;
   Future<void> Function(String id)? nextMarkRead;
+  Future<void> Function(List<String> ids)? nextMarkAll;
 
   @override
   Future<NoticesSnapshot> fetchNotices() {
@@ -270,11 +459,18 @@ class _FakeNoticesRepository implements NoticesRepository {
     if (failure case final error?) {
       return Future<NoticesSnapshot>.error(error);
     }
-    return Future<NoticesSnapshot>.value(_snapshot);
+    return Future<NoticesSnapshot>.value(responseSnapshot ?? _snapshot);
   }
 
   @override
-  Future<void> markAllRead(Iterable<String> ids) async {}
+  Future<void> markAllRead(Iterable<String> ids) {
+    markAllCalls++;
+    final idList = ids.toList();
+    markAllRequests.add(idList);
+    final queuedSave = nextMarkAll;
+    nextMarkAll = null;
+    return queuedSave?.call(idList) ?? Future<void>.value();
+  }
 
   @override
   Future<void> markRead(String id) {
@@ -315,3 +511,8 @@ class _FakeNoticesRepository implements NoticesRepository {
 
 Notice _noticeById(List<Notice> notices, String id) =>
     notices.singleWhere((notice) => notice.id == id);
+
+List<String> _unreadIds(List<Notice> notices) => [
+  for (final notice in notices)
+    if (!notice.isRead) notice.id,
+];

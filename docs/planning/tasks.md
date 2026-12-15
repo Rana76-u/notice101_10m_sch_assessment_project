@@ -37,7 +37,7 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 ## M3 — State
 - [x] **T-030 Providers and loading.** *Deps:* T-025. Repository provider (override in `app/di.dart`), controller `build/refresh/reload`, filter, expanded id, unread count, visible list (D-14), effects. *Tests:* load success/error (**error appears with no retries**), refresh keeps data, filter selectors, Unread keeps expanded item.
 - [x] **T-031 markRead.** *Deps:* T-030. Optimistic + single-flight + guarded rollback + effects + RETRY (architecture §6). *Tests:* optimistic flag immediately; success keeps; failure reverts + collapses + emits effect; **double tap → one repository call**; rollback does not clobber a later change; retry path; badge count at each step.
-- [ ] **T-032 markAllRead.** *Deps:* T-031. *Tests:* optimistic all, success, failure restores only snapshot ids, single-flight, no-op at 0 unread, interplay with an in-flight single save.
+- [x] **T-032 markAllRead.** *Deps:* T-031. *Tests:* optimistic all, success, failure restores only snapshot ids, single-flight, no-op at 0 unread, interplay with an in-flight single save.
 
 ## M4 — UI (WF-1, WF-2)
 - [ ] **T-040 Header and chips.** *Deps:* T-010, T-030. `NoticesHeader` (title, “Mark all read” disabled at 0 unread, long-press hook), `FilterChips` (4 chips, wrap, sizes per spec, Unread badge D-11). *Tests:* selection changes filter; badge count/hidden at 0; tap-target ≥48; layout metrics (chip height 38, header row 48).

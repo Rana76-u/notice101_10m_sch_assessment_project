@@ -125,3 +125,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** implemented optimistic mark-as-read with per-notice single-flight, guarded rollback, collapse-on-failure, effects and a retryable action; added success, duplicate-call, rollback, concurrent-refresh and retry tests.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/providers/notices_providers.dart`, `test/features/notices/presentation/notices_providers_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 19 — 2026-12-15 — T-032 implementation prompt
+- **Prompt (verbatim):** “T-032 markAllRead.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** implemented optimistic mark-all with a single-flight guard, snapshot-scoped guarded rollback, pending-state preservation across refresh, and `SaveFailed(all)` effects; tested success, failure, no-op, duplicate calls, and overlap with a pending single save.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/providers/notices_providers.dart`, `test/features/notices/presentation/notices_providers_test.dart`
+- **Human edits/rejections:** none recorded.
