@@ -69,3 +69,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** added the provider scope with retries disabled, localization bootstrap, single-route GoRouter shell, light/dark/system `MaterialApp.router`, app config, Riverpod debug flags, and localized placeholder screen.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/main.dart`, `lib/app/bootstrap.dart`, `lib/app/app.dart`, `lib/app/router.dart`, `lib/core/config/app_config.dart`, `lib/core/debug/debug_flags.dart`, `lib/features/notices/presentation/screens/notices_screen.dart`, `test/app/app_shell_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 11 — 2026-12-15 — T-020 implementation prompt
+- **Prompt (verbatim):** “[AGENTS.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/AGENTS.md) [tasks.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/docs/planning/tasks.md#L30) Proceed to implement M2 — Domain and data; T-020 Domain.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** T-020 domain entities, category parsing, snapshot contract, repository interface, and mapped failure types.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/core/error/failure.dart`, `lib/features/notices/domain/entities/notice_category.dart`, `lib/features/notices/domain/entities/notice.dart`, `lib/features/notices/domain/entities/notices_snapshot.dart`, `lib/features/notices/domain/repositories/notices_repository.dart`, `test/features/notices/domain/notice_category_test.dart`
+- **Human edits/rejections:** none recorded.
