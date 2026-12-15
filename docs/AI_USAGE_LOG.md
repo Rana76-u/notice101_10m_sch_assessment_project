@@ -97,3 +97,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** T-023 mock Dio adapter, stateful notices store, connectivity probe, mock latency config, fail-once seams, unread filtering, read-all, and empty response support.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/data/mock/mock_api_config.dart`, `lib/features/notices/data/mock/connectivity_probe.dart`, `lib/features/notices/data/mock/mock_notices_store.dart`, `lib/features/notices/data/mock/mock_api_adapter.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 15 — 2026-12-15 — T-024 implementation prompt
+- **Prompt (verbatim):** “T-024 Local data source.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** T-024 SharedPreferences read-overrides data source with set/get/setAll, re-instantiation persistence, explicit maps, and corrupt-JSON fallback.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/data/datasources/notices_local_data_source.dart`, `test/features/notices/data/notices_local_data_source_test.dart`
+- **Human edits/rejections:** none recorded.
