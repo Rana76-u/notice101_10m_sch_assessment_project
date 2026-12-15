@@ -323,3 +323,10 @@ T-064 Quality gate. #attachment:tasks.md”
 - **Produced:** completed T-064 with restored package resolution, exact workspace formatting, clean Flutter analysis, 72 passing tests, source cleanup checks, and an explicit repository re-instantiation persistence test; recorded the physical force-stop/relaunch step as a human action.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `test/features/notices/data/notices_repository_impl_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 33 — 2026-12-16 — force-stop/relaunch persistence check
+- **Prompt (verbatim):** “So, can you do this task: force-stop/relaunch device check.”
+- **Tool/model:** Copilot SDK in VS Code with Android device automation tools.
+- **Produced:** on the Android 16 `medium_phone` emulator, marked “Exam routine published” read, terminated and relaunched the Flutter app, and verified the same notice remained read with the unread count still at 6.
+- **Files touched:** `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`
+- **Human edits/rejections:** none recorded.
