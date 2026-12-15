@@ -1,6 +1,6 @@
 # PROJECT_STATE — Notice 101
 
-_Last updated: 2026-12-15 (T-054 complete). Update this file at the end of every work session._
+_Last updated: 2026-12-16 (T-060 complete). Update this file at the end of every work session._
 
 ## Current understanding
 Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI must match the wireframes exactly. Mock data only.
@@ -13,6 +13,7 @@ Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI
 - [x] M3 — State complete (T-030 through T-032)
 - [x] **Implementation — M4 UI complete.**
 - [x] **Implementation — M5 states and feedback complete.**
+- [ ] **M6 — Quality in progress (T-060 complete).**
 
 ## Confirmed (from the brief)
 Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +
@@ -33,6 +34,13 @@ None. T-001 was retried after the SDK became compliant and completed successfull
 - Automated fake-probe coverage confirms an offline fetch maps to `NetworkFailure`, reconnect succeeds, and Retry reload enters Loading before restoring data.
 - Manual airplane-mode/device verification remains a human action: disable connectivity, relaunch or refresh to confirm Error, reconnect, tap Retry, confirm skeleton then list.
 
+## T-060 wireframe fidelity pass
+- Automated 360 dp layout-metrics coverage now checks the 48 dp header row, 38 dp visual/48 dp tap chip target, 68 dp skeleton tile/rows, and 116 dp state circle.
+- Source comparison against WF-1…WF-6 is complete for F-01…F-12: header/title/chips/cards/body/snackbar/loading/empty/error/surface details all match the implemented screen spec. No wireframe-visible implementation difference was found in the direct widget/source pass.
+- Checklist result: F-01 ✔, F-02 ✔, F-03 ✔, F-04 ✔, F-05 ✔, F-06 ✔, F-07 ✔, F-08 ✔, F-09 ✔, F-10 ✔, F-11 ✔, F-12 ✔.
+- Intentional proposed deviations already recorded in `docs/decisions/decision_register.md`: unread badge inside the Unread chip (D-11), opened body outside the border (D-12), collapse on failed save (D-15), and Retry without re-expanding (D-16).
+- Human-only item: no Android emulator or 360–393 dp Android device was available in this environment, so side-by-side phone screenshots and emulator-based side-by-side crops remain a capture action for T-072. The web runner was also unavailable because web support is not configured.
+
 ## Environment facts to fill in at T-001
 Flutter version: 3.50.3 · Dart: 3.14.3
 Resolved packages: `material_ui` 1.13.0, `flutter_riverpod` 3.5.0, `riverpod_annotation` 4.0.8, `riverpod_generator` 4.0.10, `go_router` 18.2.0, `dio` 5.11.1, `freezed` 4.0.3, `freezed_annotation` 3.1.0, `json_serializable` 6.15.2, `build_runner` 2.17.1, `easy_localization` 3.0.8, `shared_preferences` 2.5.6, `connectivity_plus` 7.3.2, `intl` 0.20.3, `flutter_lints` 6.0.0 · Test device/emulator: _TBD_
@@ -42,7 +50,7 @@ R-01 `easy_localization` 3.x ↔ `material_ui` delegate mismatch (spike T-002). 
 R-03 Emoji glyphs differ per platform (wireframe uses Apple-style emoji).
 
 ## Next recommended actions
-T-040 Header and chips, T-041 NoticeCard and body, and T-042 List screen are complete. M5 is complete through T-054. Offline fetch and reconnect behavior have fake-probe coverage, and manual airplane-mode verification is listed for human execution. T-020 through T-025 and T-030 through T-032 passed code generation and tests, `flutter analyze`, and the full `flutter test` suite. Next task: M6 T-060 Wireframe fidelity pass.
+T-040 Header and chips, T-041 NoticeCard and body, and T-042 List screen are complete. M5 is complete through T-054. T-060 wireframe fidelity and 360 dp layout-metrics coverage are complete; F-01…F-12 are checked, with only real-device side-by-side screenshot capture and T-072 delivery items remaining human actions. Next task: M6 T-061 Dark mode.
 
 ## Authoritative documents
 `AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,

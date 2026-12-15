@@ -238,3 +238,20 @@ T-054 Offline path.”
 - **Produced:** added fake-probe reconnect coverage at repository and controller levels proving offline fetch becomes `NetworkFailure`, Retry reload enters Loading, and successful reconnect restores data; recorded the manual airplane-mode verification as a human action.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `test/features/notices/data/notices_repository_impl_test.dart`, `test/features/notices/presentation/notices_providers_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 28 — 2026-12-16 — T-060 implementation prompt
+- **Prompt (verbatim):** “<ide_selection>
+The user has the following text selected in their IDE. This may or may not be related to their request.
+File: docs/planning/tasks.md (line 55)
+```
+T-060 Wireframe fidelity pass.
+```
+</ide_selection>
+
+<current_datetime>2026-12-16T00:13:11.698+06:00</current_datetime>
+
+Implement M6 — Quality; T-060 Wireframe fidelity pass. [tasks.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/docs/planning/tasks.md#L55)”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** completed the T-060 source and widget-fidelity pass, added a 360 dp fixed-layout metrics test for header, chip, skeleton, and state-circle measurements, recorded F-01…F-12 results and intentional proposed deviations in project state, and marked T-060 complete.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `test/features/notices/presentation/wireframe_layout_metrics_test.dart`
+- **Human edits/rejections:** none recorded.
