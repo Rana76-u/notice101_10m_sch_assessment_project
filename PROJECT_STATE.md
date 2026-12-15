@@ -9,7 +9,8 @@ Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI
 - [x] Planning & documentation (this package)
 - [x] M0 — Toolchain complete (T-001 through T-003)
 - [x] M1 — Foundations complete (T-010 through T-012)
-- [ ] **Implementation — M2 domain and data started. T-020 through T-024 complete. Next task: T-025** (`docs/planning/tasks.md`)
+- [x] M2 — Domain and data complete (T-020 through T-025)
+- [ ] **Implementation — M3 state next. Next task: T-030** (`docs/planning/tasks.md`)
 
 ## Confirmed (from the brief)
 Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +
@@ -35,7 +36,7 @@ R-01 `easy_localization` 3.x ↔ `material_ui` delegate mismatch (spike T-002). 
 R-03 Emoji glyphs differ per platform (wireframe uses Apple-style emoji).
 
 ## Next recommended actions
-T-025 Repository. T-020 through T-024 passed code generation and tests, `flutter analyze`, and the full `flutter test` suite.
+T-030 Providers and loading. T-020 through T-025 passed code generation and tests, `flutter analyze`, and the full `flutter test` suite.
 
 ## Authoritative documents
 `AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,

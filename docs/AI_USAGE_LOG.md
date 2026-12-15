@@ -104,3 +104,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** T-024 SharedPreferences read-overrides data source with set/get/setAll, re-instantiation persistence, explicit maps, and corrupt-JSON fallback.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/data/datasources/notices_local_data_source.dart`, `test/features/notices/data/notices_local_data_source_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 16 — 2026-12-15 — T-025 implementation prompt
+- **Prompt (verbatim):** “T-025 Repository.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** T-025 repository implementation, mock Dio factory, local override merge, newest-first sorting, post-success persistence, and Dio/DataFailure mapping.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/data/repositories/notices_repository_impl.dart`, `test/features/notices/data/notices_repository_impl_test.dart`
+- **Human edits/rejections:** none recorded.
