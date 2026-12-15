@@ -90,3 +90,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** T-022 freezed notice and snapshot DTO parsing with ISO/time-only timestamps, server-offset extraction, domain conversion, and DataFailure mapping.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/data/models/notice_dto.dart`, `test/features/notices/data/notice_dto_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 14 — 2026-12-15 — T-023 implementation prompt
+- **Prompt (verbatim):** “T-023 Mock API.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** T-023 mock Dio adapter, stateful notices store, connectivity probe, mock latency config, fail-once seams, unread filtering, read-all, and empty response support.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/data/mock/mock_api_config.dart`, `lib/features/notices/data/mock/connectivity_probe.dart`, `lib/features/notices/data/mock/mock_notices_store.dart`, `lib/features/notices/data/mock/mock_api_adapter.dart`
+- **Human edits/rejections:** none recorded.
