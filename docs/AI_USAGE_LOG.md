@@ -83,3 +83,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** T-021 pure relative-time buckets and table-driven domain tests.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/domain/relative_time.dart`, `test/features/notices/domain/relative_time_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 13 — 2026-12-15 — T-022 implementation prompt
+- **Prompt (verbatim):** “T-022 DTO and parsing.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** T-022 freezed notice and snapshot DTO parsing with ISO/time-only timestamps, server-offset extraction, domain conversion, and DataFailure mapping.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/data/models/notice_dto.dart`, `test/features/notices/data/notice_dto_test.dart`
+- **Human edits/rejections:** none recorded.
