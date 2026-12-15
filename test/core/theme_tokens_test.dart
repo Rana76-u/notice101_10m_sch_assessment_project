@@ -62,6 +62,7 @@ void main() {
     expect(tokens.skeletonTileRadius, 20);
     expect(tokens.snackbarRadius, 14);
     expect(tokens.barRadius, 8);
+    expect(tokens.chipPadding, 20);
 
     expect(tokens.screenTitle.fontSize, 24);
     expect(tokens.screenTitle.height, 32 / 24);

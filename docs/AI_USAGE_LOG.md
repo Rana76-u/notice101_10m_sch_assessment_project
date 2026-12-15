@@ -132,3 +132,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** implemented optimistic mark-all with a single-flight guard, snapshot-scoped guarded rollback, pending-state preservation across refresh, and `SaveFailed(all)` effects; tested success, failure, no-op, duplicate calls, and overlap with a pending single save.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/providers/notices_providers.dart`, `test/features/notices/presentation/notices_providers_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 20 — 2026-12-15 — T-040 implementation prompt
+- **Prompt (verbatim):** “Proceed to implement M4 — UI (WF-1, WF-2); T-040 Header and chips.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** implemented the localized `NoticesHeader` and 4-chip `FilterChips` widgets, unread badge and zero-count behavior, 48 dp tap targets, 38 dp chip visuals, 48 dp header metrics, screen-level visibility controls, and focused widget/token tests.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/core/theme/notice_tokens.dart`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/notices_header.dart`, `lib/features/notices/presentation/widgets/filter_chips.dart`, `test/core/theme_tokens_test.dart`, `test/features/notices/presentation/notices_header_filter_test.dart`
+- **Human edits/rejections:** none recorded.

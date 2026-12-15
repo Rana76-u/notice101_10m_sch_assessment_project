@@ -20,6 +20,7 @@ class NoticeTokens extends ThemeExtension<NoticeTokens> {
     required this.snackbarText,
     required this.snackbarAction,
     required this.readOpacity,
+    required this.chipPadding,
     required this.spaceXs,
     required this.spaceSm,
     required this.spaceMd,
@@ -70,6 +71,7 @@ class NoticeTokens extends ThemeExtension<NoticeTokens> {
   final Color snackbarText;
   final Color snackbarAction;
   final double readOpacity;
+  final double chipPadding;
   final double spaceXs;
   final double spaceSm;
   final double spaceMd;
@@ -121,6 +123,7 @@ class NoticeTokens extends ThemeExtension<NoticeTokens> {
     snackbarText: Color(0xFFFFFFFF),
     snackbarAction: Color(0xFFFFB86B),
     readOpacity: 0.45,
+    chipPadding: 20,
     spaceXs: 4,
     spaceSm: 8,
     spaceMd: 12,
@@ -221,6 +224,7 @@ class NoticeTokens extends ThemeExtension<NoticeTokens> {
     snackbarText: Color(0xFFE7F0F3),
     snackbarAction: Color(0xFFFFB86B),
     readOpacity: 0.45,
+    chipPadding: 20,
     spaceXs: 4,
     spaceSm: 8,
     spaceMd: 12,
@@ -322,6 +326,7 @@ class NoticeTokens extends ThemeExtension<NoticeTokens> {
     Color? snackbarText,
     Color? snackbarAction,
     double? readOpacity,
+    double? chipPadding,
     double? spaceXs,
     double? spaceSm,
     double? spaceMd,
@@ -359,6 +364,7 @@ class NoticeTokens extends ThemeExtension<NoticeTokens> {
       snackbarText: snackbarText ?? this.snackbarText,
       snackbarAction: snackbarAction ?? this.snackbarAction,
       readOpacity: readOpacity ?? this.readOpacity,
+      chipPadding: chipPadding ?? this.chipPadding,
       spaceXs: spaceXs ?? this.spaceXs,
       spaceSm: spaceSm ?? this.spaceSm,
       spaceMd: spaceMd ?? this.spaceMd,
@@ -416,6 +422,7 @@ class NoticeTokens extends ThemeExtension<NoticeTokens> {
       snackbarText: Color.lerp(snackbarText, other.snackbarText, t)!,
       snackbarAction: Color.lerp(snackbarAction, other.snackbarAction, t)!,
       readOpacity: _lerpValue(readOpacity, other.readOpacity, t),
+      chipPadding: _lerpValue(chipPadding, other.chipPadding, t),
       spaceXs: _lerpValue(spaceXs, other.spaceXs, t),
       spaceSm: _lerpValue(spaceSm, other.spaceSm, t),
       spaceMd: _lerpValue(spaceMd, other.spaceMd, t),
