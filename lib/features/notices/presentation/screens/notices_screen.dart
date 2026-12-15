@@ -2,8 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:notice_101/core/theme/notice_tokens.dart';
+import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:notice_101/features/notices/presentation/providers/notices_providers.dart';
 import 'package:notice_101/features/notices/presentation/widgets/filter_chips.dart';
+import 'package:notice_101/features/notices/presentation/widgets/notice_body.dart';
+import 'package:notice_101/features/notices/presentation/widgets/notice_card.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notices_header.dart';
 
 class NoticesScreen extends ConsumerWidget {
@@ -15,6 +18,8 @@ class NoticesScreen extends ConsumerWidget {
     final unreadCount = ref.watch(unreadCountProvider);
     final filter = ref.watch(noticeFilterControllerProvider);
     final data = controllerState.value;
+    final visibleNotices = ref.watch(visibleNoticesProvider);
+    final expandedId = ref.watch(expandedNoticeControllerProvider);
     final showDataControls = data != null && data.notices.isNotEmpty;
 
     return Scaffold(
@@ -45,11 +50,104 @@ class NoticesScreen extends ConsumerWidget {
                         .select(next);
                   },
                 ),
+                SizedBox(height: context.tokens.spaceMd),
               ],
+              if (data != null)
+                Expanded(
+                  child: RefreshIndicator(
+                    onRefresh: () =>
+                        ref.read(noticesControllerProvider.notifier).refresh(),
+                    child: ListView.builder(
+                      padding: EdgeInsets.zero,
+                      itemCount: visibleNotices.length,
+                      itemBuilder: (context, index) {
+                        final notice = visibleNotices[index];
+                        final isExpanded = expandedId == notice.id;
+                        return Padding(
+                          key: ValueKey('notice_list_item_${notice.id}'),
+                          padding: EdgeInsets.only(
+                            bottom: context.tokens.spaceMd,
+                          ),
+                          child: _NoticeListItem(
+                            notice: notice,
+                            serverTime: data.serverTime,
+                            serverUtcOffset: data.serverUtcOffset,
+                            isExpanded: isExpanded,
+                            onTap: () => _toggleNotice(ref, notice, expandedId),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  void _toggleNotice(WidgetRef ref, Notice notice, String? expandedId) {
+    final expandedController = ref.read(
+      expandedNoticeControllerProvider.notifier,
+    );
+    if (expandedId == notice.id) {
+      expandedController.setExpandedId(null);
+      return;
+    }
+
+    expandedController.setExpandedId(notice.id);
+    if (!notice.isRead) {
+      ref.read(noticesControllerProvider.notifier).markRead(notice.id);
+    }
+  }
+}
+
+class _NoticeListItem extends StatelessWidget {
+  const _NoticeListItem({
+    required this.notice,
+    required this.serverTime,
+    required this.serverUtcOffset,
+    required this.isExpanded,
+    required this.onTap,
+  });
+
+  final Notice notice;
+  final DateTime serverTime;
+  final Duration serverUtcOffset;
+  final bool isExpanded;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final duration = reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 200);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        NoticeCard(
+          notice: notice,
+          serverTime: serverTime,
+          serverUtcOffset: serverUtcOffset,
+          isExpanded: isExpanded,
+          onTap: onTap,
+        ),
+        AnimatedSize(
+          duration: duration,
+          curve: Curves.easeInOut,
+          alignment: Alignment.topCenter,
+          child: isExpanded
+              ? AnimatedOpacity(
+                  duration: duration,
+                  opacity: 1,
+                  child: NoticeBody(notice: notice),
+                )
+              : const SizedBox.shrink(),
+        ),
+      ],
     );
   }
 }

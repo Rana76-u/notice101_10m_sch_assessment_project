@@ -146,3 +146,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** implemented the T-041 notice card and expanded body widgets with relative-time metadata, category/emoji presentation, read fade, localized Bangla content, expansion semantics and focused widget tests.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/widgets/notice_card.dart`, `lib/features/notices/presentation/widgets/notice_body.dart`, `test/features/notices/presentation/notice_card_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 22 — 2026-12-15 — T-042 implementation prompt
+- **Prompt (verbatim):** “T-042 List screen.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** implemented the pinned-header notice list with filter chips, tappable accordion expansion, optimistic mark-as-read integration, 200 ms body animation, pull-to-refresh and focused widget tests.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `test/features/notices/presentation/notices_screen_test.dart`
+- **Human edits/rejections:** none recorded.
