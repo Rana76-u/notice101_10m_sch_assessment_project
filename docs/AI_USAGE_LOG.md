@@ -111,3 +111,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** T-025 repository implementation, mock Dio factory, local override merge, newest-first sorting, post-success persistence, and Dio/DataFailure mapping.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/data/repositories/notices_repository_impl.dart`, `test/features/notices/data/notices_repository_impl_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 17 — 2026-12-15 — T-030 implementation prompt
+- **Prompt (verbatim):** “Implement M3 — State; T-030 Providers and loading.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** added repository DI, generated Riverpod providers and a no-retry notices controller with loading/reload/refresh, filters, expanded-notice visibility, unread count and UI effects; covered loading, no-retry, refresh, reload and selectors with tests.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `docs/architecture/system_architecture.md`, `lib/app/bootstrap.dart`, `lib/app/di.dart`, `lib/core/config/provider_retry.dart`, `lib/features/notices/presentation/providers/notices_providers.dart`, generated provider/model files, `test/features/notices/presentation/notices_providers_test.dart`
+- **Human edits/rejections:** none recorded.

@@ -27,6 +27,7 @@ lib/
     app.dart  router.dart  bootstrap.dart  di.dart
   core/                          # shared, feature-agnostic (imports no feature)
     config/app_config.dart       # kEnableDebugTools, MockApiConfig defaults
+    config/provider_retry.dart   # shared Riverpod no-retry policy
     debug/debug_flags.dart       # failNextLoad / failNextSave / returnEmpty (+ provider)
     error/failure.dart           # sealed NoticesFailure
     l10n/l10n_keys.dart          # string constants for tr()
