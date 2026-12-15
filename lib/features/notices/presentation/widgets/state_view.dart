@@ -49,9 +49,11 @@ class StateView extends StatelessWidget {
                       size: 44,
                       color: tokens.muted,
                     )
-                  : Text(
-                      isCaughtUp ? '✅' : '📢',
-                      style: TextStyle(fontSize: tokens.emojiStateSize),
+                  : ExcludeSemantics(
+                      child: Text(
+                        isCaughtUp ? '✅' : '📢',
+                        style: TextStyle(fontSize: tokens.emojiStateSize),
+                      ),
                     ),
             ),
             SizedBox(height: tokens.spaceMd),
@@ -68,29 +70,34 @@ class StateView extends StatelessWidget {
             ),
             if (isError) ...[
               SizedBox(height: tokens.spaceMd),
-              Material(
-                color: tokens.primary,
-                shape: const StadiumBorder(),
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  key: const ValueKey('state_retry'),
-                  onTap: onRetry,
-                  customBorder: const StadiumBorder(),
-                  splashColor: tokens.tint,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minWidth: 103,
-                      minHeight: 40,
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: tokens.chipPadding,
-                        vertical: 8,
+              Semantics(
+                button: true,
+                child: Material(
+                  color: tokens.primary,
+                  shape: const StadiumBorder(),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    key: const ValueKey('state_retry'),
+                    onTap: onRetry,
+                    customBorder: const StadiumBorder(),
+                    splashColor: tokens.tint,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minWidth: 103,
+                        minHeight: 40,
                       ),
-                      child: Text(
-                        context.tr(L10nKeys.errorRetry),
-                        textAlign: TextAlign.center,
-                        style: tokens.button.copyWith(color: tokens.onPrimary),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: tokens.chipPadding,
+                          vertical: 8,
+                        ),
+                        child: Text(
+                          context.tr(L10nKeys.errorRetry),
+                          textAlign: TextAlign.center,
+                          style: tokens.button.copyWith(
+                            color: tokens.onPrimary,
+                          ),
+                        ),
                       ),
                     ),
                   ),

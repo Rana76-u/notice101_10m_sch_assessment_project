@@ -75,11 +75,13 @@ class NoticeCard extends StatelessWidget {
                       color: tokens.tile,
                       borderRadius: BorderRadius.circular(tokens.tileRadius),
                     ),
-                    child: Text(
-                      _categoryEmoji(notice.category),
-                      style: TextStyle(
-                        fontSize: tokens.emojiTileSize,
-                        height: 1,
+                    child: ExcludeSemantics(
+                      child: Text(
+                        _categoryEmoji(notice.category),
+                        style: TextStyle(
+                          fontSize: tokens.emojiTileSize,
+                          height: 1,
+                        ),
                       ),
                     ),
                   ),
