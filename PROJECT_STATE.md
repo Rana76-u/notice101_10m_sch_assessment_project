@@ -1,6 +1,6 @@
 # PROJECT_STATE — Notice 101
 
-_Last updated: 2026-12-16 (T-061 complete). Update this file at the end of every work session._
+_Last updated: 2026-12-16 (T-062 complete). Update this file at the end of every work session._
 
 ## Current understanding
 Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI must match the wireframes exactly. Mock data only.
@@ -13,7 +13,7 @@ Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI
 - [x] M3 — State complete (T-030 through T-032)
 - [x] **Implementation — M4 UI complete.**
 - [x] **Implementation — M5 states and feedback complete.**
-- [ ] **M6 — Quality in progress (T-060 and T-061 complete).**
+- [ ] **M6 — Quality in progress (T-060, T-061, and T-062 complete).**
 
 ## Confirmed (from the brief)
 Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +
@@ -48,6 +48,13 @@ None. T-001 was retried after the SDK became compliant and completed successfull
 - No dark-mode token change was required.
 - Real-device dark screenshots remain a human capture item for T-072; no Android emulator or 360–393 dp device was available.
 
+## T-062 Bangla pass
+- Added 360×800 dp Bangla frame coverage for list/opened/loading/empty/caught-up/error layouts.
+- Verified `bn` pumps without overflow exceptions and that Bangla numeral formatting renders `12` as `১২`.
+- Verified Bangla weekday-date formatting produces a non-empty, non-Latin weekday label.
+- No bundled Bangla font fallback was added: no missing-glyph device/emulator was available to justify a font bundle under D-26.
+- Native Bangla copy review remains an owner/human action; the translations remain marked as drafts.
+
 ## Environment facts to fill in at T-001
 Flutter version: 3.50.3 · Dart: 3.14.3
 Resolved packages: `material_ui` 1.13.0, `flutter_riverpod` 3.5.0, `riverpod_annotation` 4.0.8, `riverpod_generator` 4.0.10, `go_router` 18.2.0, `dio` 5.11.1, `freezed` 4.0.3, `freezed_annotation` 3.1.0, `json_serializable` 6.15.2, `build_runner` 2.17.1, `easy_localization` 3.0.8, `shared_preferences` 2.5.6, `connectivity_plus` 7.3.2, `intl` 0.20.3, `flutter_lints` 6.0.0 · Test device/emulator: _TBD_
@@ -57,7 +64,7 @@ R-01 `easy_localization` 3.x ↔ `material_ui` delegate mismatch (spike T-002). 
 R-03 Emoji glyphs differ per platform (wireframe uses Apple-style emoji).
 
 ## Next recommended actions
-T-040 Header and chips, T-041 NoticeCard and body, and T-042 List screen are complete. M5 is complete through T-054. T-060 fidelity and 360 dp layout-metrics coverage are complete, and T-061 dark-mode frame/contrast coverage is complete. No code change was needed for dark tokens. Real-device capture remains a human action for T-072. Next task: M6 T-062 Bangla pass.
+T-040 Header and chips, T-041 NoticeCard and body, and T-042 List screen are complete. M5 is complete through T-054. T-060 fidelity, T-061 dark mode, and T-062 Bangla frame coverage are complete. Native Bangla review and real-device capture remain human actions. Next task: M6 T-063 Accessibility pass.
 
 ## Authoritative documents
 `AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,

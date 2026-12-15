@@ -272,3 +272,20 @@ T-061 Dark mode. #attachment:tasks.md”
 - **Produced:** completed T-061 by retaining the D-21 dark token set, adding dark text/state contrast assertions, and adding a 360×800 dp frame-by-frame dark widget test covering list, opened, rollback, loading, empty, and error layouts; recorded verification in project state and marked the task complete.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `test/core/theme_tokens_test.dart`, `test/features/notices/presentation/dark_mode_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 30 — 2026-12-16 — T-062 implementation prompt
+- **Prompt (verbatim):** “<ide_selection>
+The user has the following text selected in their IDE. This may or may not be related to their request.
+File: docs/planning/tasks.md (line 57)
+```
+T-062 Bangla pass.
+```
+</ide_selection>
+
+<current_datetime>2026-12-16T00:24:57.251+06:00</current_datetime>
+
+T-062 Bangla pass. #attachment:tasks.md”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** completed T-062 with 360×800 dp Bangla frame coverage, numeral and weekday formatting assertions, overflow-exception checks, and project/task/AI log updates; no font fallback was added because no missing-glyph device/emulator was available.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `test/features/notices/presentation/bangla_pass_test.dart`
+- **Human edits/rejections:** none recorded.
