@@ -8,6 +8,7 @@ import 'package:notice_101/features/notices/data/mock/mock_api_config.dart';
 import 'package:notice_101/features/notices/data/mock/mock_notices_store.dart';
 
 typedef MockDelay = Future<dynamic> Function(Duration delay);
+typedef FailureConsumed = void Function();
 
 class MockApiAdapter implements HttpClientAdapter {
   MockApiAdapter({
@@ -16,6 +17,8 @@ class MockApiAdapter implements HttpClientAdapter {
     this.debugFlags,
     this.config = const MockApiConfig(),
     MockDelay? delay,
+    this.onLoadFailureConsumed,
+    this.onSaveFailureConsumed,
   }) : _delay =
            delay ??
            ((duration) async {
@@ -29,6 +32,8 @@ class MockApiAdapter implements HttpClientAdapter {
   final DebugFlags? debugFlags;
   final MockApiConfig config;
   final MockDelay _delay;
+  final FailureConsumed? onLoadFailureConsumed;
+  final FailureConsumed? onSaveFailureConsumed;
 
   bool _failNextLoad;
   bool _failNextSave;
@@ -129,6 +134,7 @@ class MockApiAdapter implements HttpClientAdapter {
   bool _consumeFailNextLoad() {
     if (_failNextLoad) {
       _failNextLoad = false;
+      onLoadFailureConsumed?.call();
       return true;
     }
     return false;
@@ -137,6 +143,7 @@ class MockApiAdapter implements HttpClientAdapter {
   bool _consumeFailNextSave() {
     if (_failNextSave) {
       _failNextSave = false;
+      onSaveFailureConsumed?.call();
       return true;
     }
     return false;

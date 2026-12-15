@@ -204,3 +204,20 @@ T-052 Snackbar feedback.”
 - **Produced:** added a floating localized snackbar listener for single-save, mark-all, and refresh failures; RETRY dispatches the matching controller action and replaces the previous snackbar.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/notices_feedback_listener.dart`, `test/features/notices/presentation/notices_feedback_listener_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 26 — 2026-12-15 — T-053 implementation prompt
+- **Prompt (verbatim):** “<ide_selection>
+The user has the following text selected in their IDE. This may or may not be related to their request.
+File: docs/planning/tasks.md (line 51)
+```
+T-053 Debug sheet.
+```
+</ide_selection>
+
+<current_datetime>2026-12-15T15:07:31.408+06:00</current_datetime>
+
+T-053 Debug sheet.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** added a localized hidden debug bottom sheet behind a long-press on the Notices title, wired flag switches to Riverpod, rebuilt the app mock repository from those flags, and added fail-once consumed callbacks for load/save self-reset.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/app/di.dart`, `lib/features/notices/data/mock/mock_api_adapter.dart`, `lib/features/notices/data/repositories/notices_repository_impl.dart`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/debug_sheet.dart`, `test/features/notices/presentation/debug_sheet_test.dart`, `test/features/notices/data/mock_api_adapter_test.dart`
+- **Human edits/rejections:** none recorded.

@@ -129,6 +129,8 @@ Dio createMockDio({
   DebugFlags? debugFlags,
   MockApiConfig config = const MockApiConfig(),
   MockDelay? delay,
+  FailureConsumed? onLoadFailureConsumed,
+  FailureConsumed? onSaveFailureConsumed,
 }) {
   final dio = Dio(
     BaseOptions(
@@ -142,6 +144,8 @@ Dio createMockDio({
     debugFlags: debugFlags,
     config: config,
     delay: delay,
+    onLoadFailureConsumed: onLoadFailureConsumed,
+    onSaveFailureConsumed: onSaveFailureConsumed,
   );
   return dio;
 }

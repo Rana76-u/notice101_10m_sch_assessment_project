@@ -47,5 +47,7 @@ abstract final class L10nKeys {
   static const debugFailNextSave = 'debug.fail_next_save';
   static const debugReturnEmpty = 'debug.return_empty';
   static const debugLanguage = 'debug.language';
+  static const debugLanguageEn = 'debug.language_en';
+  static const debugLanguageBn = 'debug.language_bn';
   static const debugClose = 'debug.close';
 }

@@ -63,6 +63,8 @@
     "fail_next_save": "Fail next save",
     "return_empty": "Return an empty list",
     "language": "Language",
+    "language_en": "EN",
+    "language_bn": "বাং",
     "close": "Close"
   }
 }

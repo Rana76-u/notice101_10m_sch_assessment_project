@@ -63,6 +63,8 @@
     "fail_next_save": "পরের সেভ ব্যর্থ হবে",
     "return_empty": "খালি তালিকা দেখান",
     "language": "ভাষা",
+    "language_en": "EN",
+    "language_bn": "বাং",
     "close": "বন্ধ করুন"
   }
 }

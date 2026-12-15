@@ -106,6 +106,8 @@ void main() {
   });
 
   test('fail-next load and save recover once', () async {
+    var loadConsumed = 0;
+    var saveConsumed = 0;
     final failingAdapter = MockApiAdapter(
       store: MockNoticesStore(initialNotices: seedNotices()),
       connectivityProbe: probe,
@@ -115,6 +117,8 @@ void main() {
         postDelay: Duration.zero,
       ),
       delay: (_) async {},
+      onLoadFailureConsumed: () => loadConsumed++,
+      onSaveFailureConsumed: () => saveConsumed++,
     );
     final failingDio = Dio(
       BaseOptions(baseUrl: 'https://mock.notice101.local'),
@@ -128,6 +132,8 @@ void main() {
       throwsA(isA<DioException>()),
     );
     await expectLater(failingDio.post('/notices/n_001/read'), completes);
+    expect(loadConsumed, 1);
+    expect(saveConsumed, 1);
   });
 
   test('return empty and offline behaviours', () async {

@@ -5,6 +5,7 @@ import 'package:notice_101/core/theme/notice_tokens.dart';
 import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:notice_101/features/notices/presentation/providers/notices_providers.dart';
 import 'package:notice_101/features/notices/presentation/widgets/filter_chips.dart';
+import 'package:notice_101/features/notices/presentation/widgets/debug_sheet.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_body.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_card.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notices_header.dart';
@@ -62,6 +63,12 @@ class NoticesScreen extends ConsumerWidget {
                   child: NoticesHeader(
                     unreadCount: unreadCount,
                     showMarkAllRead: showDataControls && !showLoading,
+                    onTitleLongPress: () {
+                      showModalBottomSheet<void>(
+                        context: context,
+                        builder: (_) => const DebugSheet(),
+                      );
+                    },
                     onMarkAllRead: () {
                       ref
                           .read(noticesControllerProvider.notifier)
