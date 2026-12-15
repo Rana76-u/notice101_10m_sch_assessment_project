@@ -76,3 +76,10 @@ The brief asks for **all prompts, one by one**. Append every prompt (verbatim) i
 - **Produced:** T-020 domain entities, category parsing, snapshot contract, repository interface, and mapped failure types.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/core/error/failure.dart`, `lib/features/notices/domain/entities/notice_category.dart`, `lib/features/notices/domain/entities/notice.dart`, `lib/features/notices/domain/entities/notices_snapshot.dart`, `lib/features/notices/domain/repositories/notices_repository.dart`, `test/features/notices/domain/notice_category_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 12 — 2026-12-15 — T-021 implementation prompt
+- **Prompt (verbatim):** “Implement T-021 Relative time.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** T-021 pure relative-time buckets and table-driven domain tests.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `lib/features/notices/domain/relative_time.dart`, `test/features/notices/domain/relative_time_test.dart`
+- **Human edits/rejections:** none recorded.
