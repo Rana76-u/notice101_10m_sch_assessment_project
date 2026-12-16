@@ -97,8 +97,11 @@ class _FilterChip extends StatelessWidget {
       selected: isSelected,
       label: countLabel == null ? label : '$label, $countLabel',
       child: SizedBox(
-        height: 48,
-        child: Center(
+        height: tokens.headerRowHeight,
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: (tokens.headerRowHeight - tokens.chipHeight) / 2,
+          ),
           child: Material(
             color: background,
             shape: StadiumBorder(
@@ -114,10 +117,7 @@ class _FilterChip extends StatelessWidget {
               child: SizedBox(
                 height: tokens.chipHeight,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: tokens.chipPadding,
-                    vertical: 0,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: tokens.chipPadding),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [

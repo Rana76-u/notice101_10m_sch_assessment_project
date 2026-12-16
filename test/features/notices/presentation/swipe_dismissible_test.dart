@@ -16,7 +16,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-    'swiping read to unread removes Dismissible before refresh and undo restores it',
+    'swiping read to unread keeps the unread row visible across refresh and undo',
     (tester) async {
       SharedPreferences.setMockInitialValues({});
       await EasyLocalization.ensureInitialized();
@@ -61,19 +61,26 @@ void main() {
       await tester.fling(readCard, const Offset(-500, 0), 1200);
       await tester.pumpAndSettle();
 
-      expect(find.byKey(const ValueKey('notice_card_read')), findsNothing);
+      expect(find.byKey(const ValueKey('notice_card_read')), findsOneWidget);
+      expect(find.byKey(const ValueKey('dismiss_notice_read')), findsNothing);
+      expect(find.text('New'), findsOneWidget);
+      expect(container.read(unreadCountProvider), 1);
       expect(_noticeById(container, 'read').isRead, isFalse);
 
       await container.read(noticesControllerProvider.notifier).refresh();
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(find.byKey(const ValueKey('notice_card_read')), findsNothing);
+      expect(find.byKey(const ValueKey('notice_card_read')), findsOneWidget);
+      expect(find.byKey(const ValueKey('dismiss_notice_read')), findsNothing);
+      expect(find.text('New'), findsOneWidget);
       expect(_noticeById(container, 'read').isRead, isFalse);
 
       await tester.tap(find.text('UNDO'));
       await tester.pumpAndSettle();
       expect(_noticeById(container, 'read').isRead, isTrue);
       expect(find.byKey(const ValueKey('notice_card_read')), findsOneWidget);
+      expect(find.byKey(const ValueKey('dismiss_notice_read')), findsOneWidget);
+      expect(find.text('New'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

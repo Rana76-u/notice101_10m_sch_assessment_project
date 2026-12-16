@@ -18,6 +18,7 @@ Frames: `WF-1` Notices · `WF-2` Notice opened (in place) · `WF-3` Save failed 
 - **Filter chips** (WF-1..3 only): start **12** below the header row; `Wrap`, spacing **8** (horizontal) / **8** (run).
 - **List** starts **12** below the chips (or **12** below the header row in loading). Items are separated by **12**.
 - The header and chips are **pinned**; only the list area scrolls and hosts pull-to-refresh. [PROPOSED — wireframes do not show scrolling]
+- Chips use intrinsic widths within the `Wrap`; their ≥48 dp tap targets must not stretch them to the full row width.
 - No AppBar, divider, FAB, bottom bar, or shadows anywhere.
 
 ### Visibility matrix
@@ -64,6 +65,8 @@ An item = **header card** (+ **body block** when expanded).
 - **Body block** (the grey bars in WF-2 stand for the full text): starts **12** below the header card, **left edge aligned with the card's outer left edge**,
   width = card width, text body **18/26 regular** `ink` in the active language (`body_en`/`body_bn`), then **12** before the next card. Not inside the border [PROPOSED D-12;
   alternative “text inside the card border” recorded as option B]. Optional bonus: attachment chip under the text when `link != null`.
+- When opened, keep a quiet skeleton of three body-width bars visible for **350 ms** before showing the body text [PROPOSED D-34]. Reuse the list skeleton pulse and honor reduced-motion settings; this is a brief presentation delay, not another API request.
+- Selecting a different filter collapses the expanded notice before showing results, so every displayed notice matches the newly selected filter [CONFIRMED D-14].
 - Animation: height + fade **200 ms**, ease-in-out; instant when “reduce motion” is on.
 - Collapsing a read card returns it to the 45 % faded look.
 
@@ -90,10 +93,11 @@ circle **116** fill `tile` with 📢 at **56** → **12** → “No notices yet�
 Header = title only. Same centred block: circle **116** fill `errorTint` (#FBE8E5) with an **outlined warning triangle** icon (stroke `muted`, ≈ 44 dp; Material
 `warning_amber_rounded` or equivalent) → **12** → “Couldn't load notices” (stateTitle) → **12** → “Check your connection and try again.” (stateBody, wraps before “again.”)
 → **12** → **Retry** button: stadium, **40** high, ≈ 103 wide (padding 28 h), fill `primary`, label white 18 bold. Retry reloads (skeletons return).
+While that retry is in progress, show only the loading skeletons; the error view returns only if the request fails [CONFIRMED D-35].
 
 ### 4.4 “You're all caught up” (Unread filter, 0 unread) [BRIEF text; layout PROPOSED]
 Same block as §4.2 but under the still-visible header/chips: circle **116** fill `tile` with ✅ at **56**, title “You're all caught up”, body “There are no unread notices right now.”
-If an opened notice is still expanded in the Unread filter it stays visible until collapsed (D-14), then the view appears.
+If an opened notice is expanded while the Unread filter remains selected, it stays visible until collapsed. Changing filters collapses it first, then applies the new filter (D-14).
 
 ### 4.5 Category filter with no items
 Reuse §4.2 (“No notices yet”). No new copy.
@@ -103,6 +107,8 @@ Floating, margin **16** left/right, **12** above the bottom safe area; height �
 message 18/22 regular white at **16** left padding; action “RETRY” 18 bold `snackbarAction` (#FFB86B), letter-spacing 0.5, **16–20** right padding.
 Duration ≈ 6 s, dismissible, replaces any current snackbar. Texts: mark-read failure “Couldn't mark as read”; mark-all failure “Couldn't mark all as read”;
 refresh failure “Couldn't load notices”. The action label is `snackbar.retry`.
+After a swipe dismisses a notice, keep the updated notice visible with its new read state; temporarily replace its `Dismissible` wrapper until the undo snackbar closes so a refresh cannot rebuild a dismissed `Dismissible`.
+Undo restores the prior read flag, after which the active filter determines whether the notice is visible.
 
 ## 6. Hidden debug tools [BRIEF: “a small debug switch”; placement PROPOSED D-19]
 Long-press the “Notices” title → modal bottom sheet (localized): switches **Fail next load**, **Fail next save**, **Return an empty list**, and a **Language** EN | বাং

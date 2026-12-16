@@ -1,7 +1,7 @@
 # CHANGELOG (documentation package)
 
 ## Unreleased — 2026-12-16
-- Keep swiped notices out of the widget tree until the Undo snackbar closes, preventing Flutter's dismissed-Dismissible assertion during refresh.
+- Keep swiped notices visible with their updated read state; temporarily disable their `Dismissible` wrapper until the Undo snackbar closes to prevent refresh assertions.
 - Implemented swipe-to-read and swipe-to-unread with a six-second UNDO Snackbar; added unread rollback feedback and localized EN/BN labels.
 - Expanded mock linked notices so attachment chips can be tested across multiple categories and read states.
 - Fixed filter chip tap targets so they retain intrinsic widths and wrap horizontally as shown in WF-1.

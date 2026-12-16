@@ -48,6 +48,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
   }
 
   testWidgets('header and filter chips match T-040 metrics', (tester) async {
@@ -102,8 +103,38 @@ void main() {
       ),
     );
     expect(find.text('0'), findsNothing);
+
+    await pumpLocalized(
+      tester,
+      const SizedBox(width: 360, child: Builder(builder: _scaledFilterChips)),
+    );
+
+    expect(find.byType(FilterChips), findsOneWidget);
+    expect(find.text('All'), findsOneWidget);
+    final all = tester.getTopLeft(find.text('All'));
+    final unread = tester.getTopLeft(find.text('Unread'));
+    final exams = tester.getTopLeft(find.text('Exams'));
+    final classes = tester.getTopLeft(find.text('Classes'));
+
+    expect(unread.dy, all.dy);
+    expect(exams.dy, all.dy);
+    expect(unread.dx, greaterThan(all.dx));
+    expect(exams.dx, greaterThan(unread.dx));
+    expect(classes.dy, greaterThan(exams.dy));
   });
 }
+
+Widget _scaledFilterChips(BuildContext context) => MediaQuery(
+  // Ahem assigns each glyph a full em, unlike the device font in WF-1.
+  data: MediaQuery.of(
+    context,
+  ).copyWith(textScaler: const TextScaler.linear(0.4)),
+  child: const FilterChips(
+    selected: NoticeFilter.all,
+    unreadCount: 7,
+    onSelected: _unusedFilter,
+  ),
+);
 
 void _unusedMarkAll() {}
 

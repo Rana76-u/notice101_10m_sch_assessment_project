@@ -94,7 +94,7 @@ Pure time bucketing (domain, no strings): `RelativeTime bucket(DateTime publishe
 | `noticeFilterProvider` | `Notifier<NoticeFilter>` (`all/unread/exams/classes`) | selected chip |
 | `expandedNoticeIdProvider` | `Notifier<String?>` | accordion state |
 | `unreadCountProvider` | derived `int` | badge, “Mark all read” enabled |
-| `visibleNoticesProvider` | derived list | filter + “keep expanded visible in Unread” rule (D-14) |
+| `visibleNoticesProvider` | derived list | active filter + expanded-item visibility until a different filter is selected (D-14) |
 | `noticesEffectsProvider` | `Notifier<NoticesEffect?>` (monotonic id) | one-shot UI events: `SaveFailed(kind, ids)`, `RefreshFailed` → screen shows snackbar |
 | `debugFlagsProvider` | in `core/debug` | toggled by the debug sheet, consumed by the mock adapter |
 ```dart

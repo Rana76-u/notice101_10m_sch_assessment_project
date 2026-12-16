@@ -23,7 +23,7 @@ class NoticesScreen extends ConsumerStatefulWidget {
 }
 
 class _NoticesScreenState extends ConsumerState<NoticesScreen> {
-  final _dismissedIds = <String>{};
+  final _swipedIdsAwaitingUndo = <String>{};
 
   @override
   Widget build(BuildContext context) {
@@ -32,9 +32,6 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
     final filter = ref.watch(noticeFilterControllerProvider);
     final data = controllerState.value;
     final visibleNotices = ref.watch(visibleNoticesProvider);
-    final displayedNotices = visibleNotices
-        .where((notice) => !_dismissedIds.contains(notice.id))
-        .toList(growable: false);
     final expandedId = ref.watch(expandedNoticeControllerProvider);
     final showDataControls =
         data != null && data.notices.isNotEmpty && !controllerState.hasError;
@@ -129,87 +126,99 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                           .refresh(),
                       child: ListView.builder(
                         padding: EdgeInsets.zero,
-                        itemCount: displayedNotices.length,
+                        itemCount: visibleNotices.length,
                         itemBuilder: (context, index) {
-                          final notice = displayedNotices[index];
+                          final notice = visibleNotices[index];
                           final isExpanded = expandedId == notice.id;
+                          final item = _NoticeListItem(
+                            notice: notice,
+                            serverTime: data.serverTime,
+                            serverUtcOffset: data.serverUtcOffset,
+                            isExpanded: isExpanded,
+                            onTap: () => _toggleNotice(ref, notice, expandedId),
+                          );
                           return Padding(
                             key: ValueKey('notice_list_item_${notice.id}'),
                             padding: EdgeInsets.only(
                               bottom: context.tokens.spaceMd,
                             ),
-                            child: Dismissible(
-                              key: ValueKey('dismiss_notice_${notice.id}'),
-                              direction: notice.isRead
-                                  ? DismissDirection.endToStart
-                                  : DismissDirection.startToEnd,
-                              background: notice.isRead
-                                  ? const SizedBox.shrink()
-                                  : const _SwipeBackground(
-                                      labelKey: L10nKeys.swipeMarkRead,
-                                      alignment: Alignment(-1, 0),
+                            child: _swipedIdsAwaitingUndo.contains(notice.id)
+                                ? item
+                                : Dismissible(
+                                    key: ValueKey(
+                                      'dismiss_notice_${notice.id}',
                                     ),
-                              secondaryBackground: notice.isRead
-                                  ? const _SwipeBackground(
-                                      labelKey: L10nKeys.swipeMarkUnread,
-                                      alignment: Alignment(1, 0),
-                                    )
-                                  : const SizedBox.shrink(),
-                              onDismissed: (_) {
-                                setState(() => _dismissedIds.add(notice.id));
-                                final controller = ref.read(
-                                  noticesControllerProvider.notifier,
-                                );
-                                if (notice.isRead) {
-                                  controller.markUnread(notice.id);
-                                } else {
-                                  controller.markRead(notice.id);
-                                }
+                                    direction: notice.isRead
+                                        ? DismissDirection.endToStart
+                                        : DismissDirection.startToEnd,
+                                    background: notice.isRead
+                                        ? const SizedBox.shrink()
+                                        : const _SwipeBackground(
+                                            labelKey: L10nKeys.swipeMarkRead,
+                                            alignment: Alignment(-1, 0),
+                                          ),
+                                    secondaryBackground: notice.isRead
+                                        ? const _SwipeBackground(
+                                            labelKey: L10nKeys.swipeMarkUnread,
+                                            alignment: Alignment(1, 0),
+                                          )
+                                        : const SizedBox.shrink(),
+                                    onDismissed: (_) {
+                                      setState(
+                                        () => _swipedIdsAwaitingUndo.add(
+                                          notice.id,
+                                        ),
+                                      );
+                                      final controller = ref.read(
+                                        noticesControllerProvider.notifier,
+                                      );
+                                      if (notice.isRead) {
+                                        controller.markUnread(notice.id);
+                                      } else {
+                                        controller.markRead(notice.id);
+                                      }
 
-                                final messenger = ScaffoldMessenger.of(context);
-                                messenger.hideCurrentSnackBar();
-                                final snackbar = messenger.showSnackBar(
-                                  SnackBar(
-                                    duration: const Duration(seconds: 6),
-                                    content: Text(
-                                      context.tr(
-                                        notice.isRead
-                                            ? L10nKeys.swipeMarkUnread
-                                            : L10nKeys.swipeMarkRead,
-                                      ),
-                                    ),
-                                    action: SnackBarAction(
-                                      label: context.tr(L10nKeys.snackbarUndo),
-                                      onPressed: () {
-                                        _restoreDismissed(notice.id);
-                                        if (notice.isRead) {
-                                          controller.markRead(
-                                            notice.id,
-                                            allowPending: true,
-                                          );
-                                        } else {
-                                          controller.markUnread(
-                                            notice.id,
-                                            allowPending: true,
-                                          );
-                                        }
-                                      },
-                                    ),
+                                      final messenger = ScaffoldMessenger.of(
+                                        context,
+                                      );
+                                      messenger.hideCurrentSnackBar();
+                                      final snackbar = messenger.showSnackBar(
+                                        SnackBar(
+                                          duration: const Duration(seconds: 6),
+                                          content: Text(
+                                            context.tr(
+                                              notice.isRead
+                                                  ? L10nKeys.swipeMarkUnread
+                                                  : L10nKeys.swipeMarkRead,
+                                            ),
+                                          ),
+                                          action: SnackBarAction(
+                                            label: context.tr(
+                                              L10nKeys.snackbarUndo,
+                                            ),
+                                            onPressed: () {
+                                              _restoreSwipeGesture(notice.id);
+                                              if (notice.isRead) {
+                                                controller.markRead(
+                                                  notice.id,
+                                                  allowPending: true,
+                                                );
+                                              } else {
+                                                controller.markUnread(
+                                                  notice.id,
+                                                  allowPending: true,
+                                                );
+                                              }
+                                            },
+                                          ),
+                                        ),
+                                      );
+                                      snackbar.closed.then((_) {
+                                        _restoreSwipeGesture(notice.id);
+                                      });
+                                    },
+                                    child: item,
                                   ),
-                                );
-                                snackbar.closed.then((_) {
-                                  _restoreDismissed(notice.id);
-                                });
-                              },
-                              child: _NoticeListItem(
-                                notice: notice,
-                                serverTime: data.serverTime,
-                                serverUtcOffset: data.serverUtcOffset,
-                                isExpanded: isExpanded,
-                                onTap: () =>
-                                    _toggleNotice(ref, notice, expandedId),
-                              ),
-                            ),
                           );
                         },
                       ),
@@ -223,11 +232,11 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
     );
   }
 
-  void _restoreDismissed(String id) {
-    if (!mounted || !_dismissedIds.contains(id)) {
+  void _restoreSwipeGesture(String id) {
+    if (!mounted || !_swipedIdsAwaitingUndo.contains(id)) {
       return;
     }
-    setState(() => _dismissedIds.remove(id));
+    setState(() => _swipedIdsAwaitingUndo.remove(id));
   }
 
   void _toggleNotice(WidgetRef ref, Notice notice, String? expandedId) {

@@ -19,7 +19,7 @@ Status legend: **Confirmed** (brief) · **Proposed** (followed by default; owner
 | D-11 | Unread count badge lives **inside the “Unread” chip** | Proposed — **owner check (U-01)** | Brief requires a badge, wireframes draw none. Alternative: badge beside the “Notices” title. Chip placement keeps the header exactly as drawn and still wraps “Classes” as in WF |
 | D-12 | Opened notice's body renders **under the header card, outside its border** | Proposed — **owner check (U-02)** | Literal reading of WF-2 (card keeps size/border; text block between cards). Option B: text inside the bordered card (“the card expands”, B-p2). Switching later is a small change in `NoticeCard` |
 | D-13 | Only one notice open at a time | Proposed | Matches WF-2, keeps list calm |
-| D-14 | In the Unread filter an opened notice stays visible until collapsed | Proposed | Otherwise it vanishes the instant it is tapped and cannot be read |
+| D-14 | Selecting a different filter collapses the expanded notice and shows only matching notices | **Confirmed (owner clarification 2026-12-16; supersedes prior direction)** | Prevents an open notice outside the selected filter from appearing in the filtered results |
 | D-15 | A failed save reverts the flag **and collapses** the card | Proposed — **owner check (U-03)** | WF-3 shows the card collapsed. Option B: keep it open so the text stays readable |
 | D-16 | Snackbar RETRY re-applies the optimistic read without re-expanding | Proposed | Least surprising |
 | D-17 | Offline simulation via `connectivity_plus` inside the mock adapter | Proposed | A mock API never touches the network, yet the brief asks to “turn off the internet” to see Error. `connectivity_plus` reports network interfaces, not true reachability (R-12) — fine for airplane mode/Wi-Fi off |
@@ -39,6 +39,8 @@ Status legend: **Confirmed** (brief) · **Proposed** (followed by default; owner
 | D-31 | Local git commits are authorised; pushing/remotes are not | Proposed | Brief requires ≥ 3 commits |
 | D-32 | Separate detail screen / detail route | **Rejected** | Brief: “There is no separate detail screen” |
 | D-33 | Random errors, real API keys | **Rejected** | Brief |
+| D-34 | Delay opened-body text by 350 ms and show the existing pulsing skeleton bars during that interval | Proposed | Adds the requested subtle loading feedback without another dependency or network request; pulse already respects reduced motion |
+| D-35 | Keep retry loading and the load-error view mutually exclusive; render the error only after the retry fails | Confirmed (owner instruction 2026-12-16) | Prevents stale error content from appearing alongside loading placeholders |
 
 ## 2. Assumptions
 A-01 The owner demonstrates on an Android emulator/phone 360–412 dp wide. A-02 Reviewers may run a **release APK**, so the debug tools stay available (D-19). A-03 Portrait only; no tablet layout.

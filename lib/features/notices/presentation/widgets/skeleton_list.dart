@@ -2,14 +2,16 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:notice_101/core/theme/notice_tokens.dart';
 
-class SkeletonList extends StatefulWidget {
-  const SkeletonList({super.key});
+class SkeletonPulse extends StatefulWidget {
+  const SkeletonPulse({super.key, required this.child});
+
+  final Widget child;
 
   @override
-  State<SkeletonList> createState() => _SkeletonListState();
+  State<SkeletonPulse> createState() => _SkeletonPulseState();
 }
 
-class _SkeletonListState extends State<SkeletonList>
+class _SkeletonPulseState extends State<SkeletonPulse>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
@@ -42,7 +44,6 @@ class _SkeletonListState extends State<SkeletonList>
 
   @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     return AnimatedBuilder(
@@ -54,22 +55,77 @@ class _SkeletonListState extends State<SkeletonList>
                 begin: 0.6,
                 end: 1,
               ).transform(Curves.easeInOut.transform(_controller.value));
-        return Opacity(
-          opacity: opacity,
-          child: Column(
-            key: const ValueKey('skeleton_list'),
-            children: List<Widget>.generate(5, (index) {
-              return Padding(
-                key: ValueKey('skeleton_row_$index'),
-                padding: EdgeInsets.only(
-                  bottom: index == 4 ? 0 : tokens.spaceMd,
-                ),
-                child: const _SkeletonRow(),
-              );
-            }, growable: false),
-          ),
-        );
+        return Opacity(opacity: opacity, child: widget.child);
       },
+    );
+  }
+}
+
+class SkeletonList extends StatelessWidget {
+  const SkeletonList({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+
+    return SkeletonPulse(
+      child: Column(
+        key: const ValueKey('skeleton_list'),
+        children: List<Widget>.generate(5, (index) {
+          return Padding(
+            key: ValueKey('skeleton_row_$index'),
+            padding: EdgeInsets.only(bottom: index == 4 ? 0 : tokens.spaceMd),
+            child: const _SkeletonRow(),
+          );
+        }, growable: false),
+      ),
+    );
+  }
+}
+
+class NoticeBodySkeleton extends StatelessWidget {
+  const NoticeBodySkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+
+    return SkeletonPulse(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Column(
+            key: const ValueKey('notice_body_skeleton'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _SkeletonBar(width: constraints.maxWidth * 0.94),
+              SizedBox(height: tokens.spaceXs),
+              _SkeletonBar(width: constraints.maxWidth * 0.94),
+              SizedBox(height: tokens.spaceXs),
+              _SkeletonBar(width: constraints.maxWidth * 0.6),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _SkeletonBar extends StatelessWidget {
+  const _SkeletonBar({required this.width});
+
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+
+    return Container(
+      width: width,
+      height: 16,
+      decoration: BoxDecoration(
+        color: tokens.skeleton,
+        borderRadius: BorderRadius.circular(tokens.barRadius),
+      ),
     );
   }
 }

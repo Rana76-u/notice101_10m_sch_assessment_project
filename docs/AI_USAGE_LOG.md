@@ -369,3 +369,10 @@ T-064 Quality gate. #attachment:tasks.md”
 - **Produced:** delayed the read-state mutation until dismissal completes, excluded the dismissed row from the list until the Undo snackbar closes, and added a regression for refresh during that interval and Undo restoration.
 - **Files touched:** `CHANGELOG.md`, `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`, `docs/design/screen_specifications.md`, `docs/testing/testing_strategy.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `test/features/notices/presentation/swipe_dismissible_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 39 — 2026-12-16 — keep swiped unread notice visible
+- **Prompt (verbatim):** “After swipping to unread it should make the notice unread and the frontend should show it similarly as any unread message is shown, currently it's disappearing, it should not disappear.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** kept the notice rendered with unread styling immediately after swipe; the row temporarily switches to a non-dismissible rendering until the Undo snackbar closes, preserving safe refresh and undo behavior.
+- **Files touched:** `CHANGELOG.md`, `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`, `docs/design/screen_specifications.md`, `docs/testing/testing_strategy.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `test/features/notices/presentation/swipe_dismissible_test.dart`
+- **Human edits/rejections:** none recorded.

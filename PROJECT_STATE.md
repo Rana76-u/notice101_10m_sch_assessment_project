@@ -36,7 +36,7 @@ None. T-001 was retried after the SDK became compliant and completed successfull
 - Built and ran the latest source on the emulator; live swipe-to-unread, pull-to-refresh, force-stop, and relaunch all completed without a UI error.
 - Relaunch preserved the unread badge/count and resolved normally after the 5-second loading delay.
 - Added restart and mock-adapter regression coverage for swipe-to-unread persistence.
-- Follow-up report exposed a `Dismissible` lifecycle assertion when refreshing before Undo snackbar expiry. The screen now removes the dismissed row immediately and keeps it excluded through snackbar closure; widget regression covers refresh and Undo.
+- Follow-up report exposed a `Dismissible` lifecycle assertion when refreshing before Undo snackbar expiry. The row stays visible with its updated read state while its `Dismissible` wrapper is temporarily replaced; widget regression covers refresh and Undo.
 
 ## T-054 offline verification
 - Automated fake-probe coverage confirms an offline fetch maps to `NetworkFailure`, reconnect succeeds, and Retry reload enters Loading before restoring data.

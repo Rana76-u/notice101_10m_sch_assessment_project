@@ -34,7 +34,7 @@ fixed `server_time` constant. Never use real time; use `fakeAsync`/`tester.pump`
 | TC-13 | markRead optimistic; success keeps; failure reverts + collapses + effect; RETRY re-applies | FR-06/07 |
 | TC-14 | Double tap → exactly one repository call; mark-all single-flight | FR-09 |
 | TC-15 | markAll failure restores only snapshot ids; rollback never clobbers a later change | FR-08 |
-| TC-16 | Filters: All/Unread/Exams/Classes; Unread keeps the open item until collapsed; badge counts all unread | FR-04/05/24 |
+| TC-16 | Filters: All/Unread/Exams/Classes; changing filters closes the open item and shows matching results; badge counts all unread | FR-04/05/24 |
 | TC-17 | Widget: unread card has bold title + “New”; read card opacity 0.45 and no “New” | FR-03 |
 | TC-18 | Widget: tap expands in place (no navigation), body visible, previous item collapses | FR-06/23 |
 | TC-19 | Widget: Loading shows 5 skeleton rows and no chips for the full 5 s | FR-11 |
@@ -47,6 +47,11 @@ fixed `server_time` constant. Never use real time; use `fakeAsync`/`tester.pump`
 | TC-26 | Text scale 1.3 and `bn`: no overflow exceptions | NFR-05 |
 | TC-27 | Architecture: `presentation` never imports `data`; no `Color(0x…)`/`fontSize:` literals in widgets; no raw string literals passed to `Text` | NFR-03 |
 | TC-28 | Debug flags toggled from the sheet reach the adapter and self-reset | FR-16 |
+| TC-29 | At 360 dp, All / Unread / Exams share the first chip row and Classes wraps below without stretching full-width | WF-1 |
+| TC-30 | Opening a notice shows pulsing body skeleton bars, then its localized body after 350 ms | FR-28 |
+| TC-31 | Selecting a different filter collapses the expanded notice and shows only matching items | FR-24 |
+| TC-32 | Retry from the initial error state shows skeletons without error copy until the retry fails | FR-29 |
+| TC-33 | Swipe a read notice to unread; verify it remains visible as unread through refresh, with Undo restoring the original state and swipe handling | FR-27 |
 
 ## 4. Quality gates (every task, and at the end)
 `dart format --set-exit-if-changed .` · `flutter analyze` (zero issues) · `flutter test` (all green). Code generation must be reproducible: `dart run build_runner build --delete-conflicting-outputs`.
@@ -55,8 +60,8 @@ fixed `server_time` constant. Never use real time; use `fakeAsync`/`tester.pump`
 Device: one phone/emulator 360–393 dp wide (Google-APIs image so colour emoji render).
 1. **Loading** — cold start. Skeleton (5 rows, title only) stays visible for the full ≈ 5 s, then the list appears. ✔ WF-4.
 2. **Empty** — comment out the marked line in `MockNoticesStore.seedNotices()` (API spec §5), hot restart ⇒ “No notices yet” ✔ WF-5. Restore the line. (Or use the debug switch “Return an empty list”.)
-3. **Error + Retry** — enable airplane mode, pull to refresh or relaunch ⇒ error view immediately ✔ WF-6. Disable airplane mode, tap **Retry** ⇒ skeleton ⇒ list. Also try debug “Fail next load”.
-4. **Rollback** — debug “Fail next save”, tap an unread notice ⇒ it expands, “New” vanishes, badge −1, then (≈0.5 s) it collapses, “New” returns, badge +1, snackbar “Couldn't mark as read” + RETRY ✔ WF-3. Tap RETRY ⇒ read.
+3. **Error + Retry** — enable airplane mode, pull to refresh or relaunch ⇒ error view immediately ✔ WF-6. Disable airplane mode, tap **Retry** ⇒ skeletons only while loading, then list on success or error view on failure. Also try debug “Fail next load”.
+4. **Rollback** — debug “Fail next save”, tap an unread notice ⇒ it expands, “New” vanishes, badge −1, body skeleton appears briefly before text, then (≈0.5 s) it collapses, “New” returns, badge +1, snackbar “Couldn't mark as read” + RETRY ✔ WF-3. Tap RETRY ⇒ read.
 5. **Mark all read** — normal ⇒ all faded, badge gone, button disabled; with “Fail next save” ⇒ everything returns to unread + snackbar.
 6. **Persistence** — mark two notices read, force-stop the app, relaunch ⇒ still read.
 7. **Languages/themes** — switch to Bangla via the debug sheet; toggle device dark mode; re-check WF-1…WF-6.
