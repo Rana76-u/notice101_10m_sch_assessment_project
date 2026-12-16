@@ -14,7 +14,7 @@ part 'notices_providers.g.dart';
 
 enum NoticeFilter { all, unread, exams, classes }
 
-enum SaveFailureKind { single, all }
+enum SaveFailureKind { single, unread, all }
 
 @freezed
 abstract class NoticesData with _$NoticesData {
@@ -61,9 +61,9 @@ class NoticesController extends _$NoticesController {
     return _fromSnapshot(snapshot);
   }
 
-  Future<void> markRead(String id) async {
+  Future<void> markRead(String id, {bool allowPending = false}) async {
     final current = state.value;
-    if (current == null || current.pendingIds.contains(id)) {
+    if (current == null || (!allowPending && current.pendingIds.contains(id))) {
       return;
     }
 
@@ -78,17 +78,47 @@ class NoticesController extends _$NoticesController {
       if (!ref.mounted) {
         return;
       }
-      _finishMarkRead(id, version, rollback: false);
+      _finishMarkRead(id, version, targetIsRead: true, rollback: false);
     } on NoticesFailure {
       if (!ref.mounted) {
         return;
       }
-      _finishMarkRead(id, version, rollback: true);
+      _finishMarkRead(id, version, targetIsRead: true, rollback: true);
       if (ref.read(expandedNoticeControllerProvider) == id) {
         ref.read(expandedNoticeControllerProvider.notifier).setExpandedId(null);
       }
       ref.read(noticesEffectsProvider.notifier).emitSaveFailed(
         SaveFailureKind.single,
+        [id],
+      );
+    }
+  }
+
+  Future<void> markUnread(String id, {bool allowPending = false}) async {
+    final current = state.value;
+    if (current == null || (!allowPending && current.pendingIds.contains(id))) {
+      return;
+    }
+
+    final notice = _findNotice(current.notices, id);
+    if (notice == null || !notice.isRead) {
+      return;
+    }
+
+    final version = _setNoticeRead(id, isRead: false, pending: true);
+    try {
+      await ref.read(noticesRepositoryProvider).markUnread(id);
+      if (!ref.mounted) {
+        return;
+      }
+      _finishMarkRead(id, version, targetIsRead: false, rollback: false);
+    } on NoticesFailure {
+      if (!ref.mounted) {
+        return;
+      }
+      _finishMarkRead(id, version, targetIsRead: false, rollback: true);
+      ref.read(noticesEffectsProvider.notifier).emitSaveFailed(
+        SaveFailureKind.unread,
         [id],
       );
     }
@@ -290,7 +320,12 @@ class NoticesController extends _$NoticesController {
     return version;
   }
 
-  void _finishMarkRead(String id, int version, {required bool rollback}) {
+  void _finishMarkRead(
+    String id,
+    int version, {
+    required bool targetIsRead,
+    required bool rollback,
+  }) {
     final current = state.value;
     if (current == null) {
       return;
@@ -298,7 +333,8 @@ class NoticesController extends _$NoticesController {
 
     final ownsUpdate = _readVersions[id] == version;
     final notice = _findNotice(current.notices, id);
-    final shouldRollback = rollback && ownsUpdate && (notice?.isRead ?? false);
+    final shouldRollback =
+        rollback && ownsUpdate && (notice?.isRead == targetIsRead);
     final pendingIds = {...current.pendingIds};
     if (ownsUpdate) {
       pendingIds.remove(id);
@@ -312,7 +348,7 @@ class NoticesController extends _$NoticesController {
             ? current.notices
                   .map(
                     (notice) => notice.id == id
-                        ? notice.copyWith(isRead: false)
+                        ? notice.copyWith(isRead: !targetIsRead)
                         : notice,
                   )
                   .toList(growable: false)
@@ -338,6 +374,11 @@ class NoticeFilterController extends _$NoticeFilterController {
   NoticeFilter build() => NoticeFilter.all;
 
   void select(NoticeFilter filter) {
+    if (filter == state) {
+      return;
+    }
+
+    ref.read(expandedNoticeControllerProvider.notifier).setExpandedId(null);
     state = filter;
   }
 }
@@ -374,9 +415,12 @@ List<Notice> visibleNotices(Ref ref) {
 
   return notices
       .where((notice) {
+        if (notice.id == expandedId) {
+          return true;
+        }
         return switch (filter) {
           NoticeFilter.all => true,
-          NoticeFilter.unread => !notice.isRead || notice.id == expandedId,
+          NoticeFilter.unread => !notice.isRead,
           NoticeFilter.exams => notice.category == NoticeCategory.exams,
           NoticeFilter.classes => notice.category == NoticeCategory.classes,
         };

@@ -12,7 +12,7 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 | M3 State | controller with optimistic updates | T-030…T-032 |
 | M4 UI | WF-1 and WF-2 reproduced | T-040…T-042 |
 | M5 States & feedback | WF-3…WF-6, debug tools | T-050…T-054 |
-| M6 Quality | fidelity, dark, Bangla, a11y, gates | T-060…T-064 |
+| M6 Quality | fidelity, dark, Bangla, a11y, gates | T-060…T-065 |
 | M7 Deliverables | README, AI log, screenshots, recording, git | T-070…T-073 |
 | M8 Stretch | attachment chip, swipe | T-080, T-081 |
 
@@ -35,7 +35,7 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 - [x] **T-025 Repository.** *Deps:* T-021…T-024. `NoticesRepositoryImpl` per architecture §6; Dio client factory with the mock adapter; error mapping. *Tests:* merge rule (`override ?? server`), sort order, local not written on failed POST, local written after success, mapping of Dio errors.
 
 ## M3 — State
-- [x] **T-030 Providers and loading.** *Deps:* T-025. Repository provider (override in `app/di.dart`), controller `build/refresh/reload`, filter, expanded id, unread count, visible list (D-14), effects. *Tests:* load success/error (**error appears with no retries**), refresh keeps data, filter selectors, Unread keeps expanded item.
+- [x] **T-030 Providers and loading.** *Deps:* T-025. Repository provider (override in `app/di.dart`), controller `build/refresh/reload`, filter, expanded id, unread count, visible list (D-14), effects. *Tests:* load success/error (**error appears with no retries**), refresh keeps data, filter selectors, changing filters collapses the open item.
 - [x] **T-031 markRead.** *Deps:* T-030. Optimistic + single-flight + guarded rollback + effects + RETRY (architecture §6). *Tests:* optimistic flag immediately; success keeps; failure reverts + collapses + emits effect; **double tap → one repository call**; rollback does not clobber a later change; retry path; badge count at each step.
 - [x] **T-032 markAllRead.** *Deps:* T-031. *Tests:* optimistic all, success, failure restores only snapshot ids, single-flight, no-op at 0 unread, interplay with an in-flight single save.
 
@@ -57,6 +57,7 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 - [x] **T-062 Bangla pass.** All frames in `bn`: no overflow/clipping, digits, weekday names, wrapping; add the Bangla font fallback only if glyphs are missing.
 - [x] **T-063 Accessibility pass.** Semantics tree check, 1.3× text scale, tap targets, reduce motion. Fix or document exceptions (R-05).
 - [x] **T-064 Quality gate.** `dart format --set-exit-if-changed .`, `flutter analyze` (zero issues), `flutter test`, remove dead code/TODOs, check `ignore` comments, verify no hard-coded strings/colours. Run the persistence check: mark read → fully stop the app → relaunch → state preserved.
+- [x] **T-065 UI behavior corrections.** *Deps:* T-042, T-050, T-051. Keep filter chips in horizontal Wrap rows, collapse the expanded notice when filters change so only matching notices remain visible, show a short pulsing body skeleton before notice text, and keep retry loading skeletons exclusive from the error view. *Tests:* TC-29…TC-32. *Accept:* targeted tests and all quality gates pass.
 
 ## M7 — Deliverables
 - [ ] **T-070 README.** From `docs/templates/README.template.md`: how to run, key decisions (link the register), what was cut, what I'd do with more time, file map (every file in one line — the owner must be able to explain each), debug tools how-to, verification of the three states.
@@ -65,5 +66,5 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 - [ ] **T-073 Git history.** ≥ 3 meaningful commits (target 6–8, Conventional Commits), each building clean. Do not push.
 
 ## M8 — Stretch (only after M7)
-- [ ] **T-080 Attachment chip** for notices with `link` (inside the body block; display-only unless `url_launcher` is approved). *Refs:* FR-26.
-- [ ] **T-081 Swipe to mark read/unread with undo.** Adds `POST /notices/{id}/unread` to the mock (API spec §1) and `markUnread`. Must not change the default look. *Refs:* FR-27.
+- [x] **T-080 Attachment chip** for notices with `link` (inside the body block; display-only unless `url_launcher` is approved). *Refs:* FR-26.
+- [x] **T-081 Swipe to mark read/unread with undo.** Adds `POST /notices/{id}/unread` to the mock (API spec §1) and `markUnread`. Must not change the default look. *Refs:* FR-27.

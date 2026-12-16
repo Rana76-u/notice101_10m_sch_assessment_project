@@ -57,14 +57,20 @@ class _NoticesFeedbackListenerState
     final VoidCallback onRetry;
     switch (effect) {
       case SaveFailed(:final kind, :final ids):
-        messageKey = kind == SaveFailureKind.single
-            ? L10nKeys.snackbarMarkReadFailed
-            : L10nKeys.snackbarMarkAllFailed;
+        messageKey = switch (kind) {
+          SaveFailureKind.single => L10nKeys.snackbarMarkReadFailed,
+          SaveFailureKind.unread => L10nKeys.snackbarMarkUnreadFailed,
+          SaveFailureKind.all => L10nKeys.snackbarMarkAllFailed,
+        };
         onRetry = () {
-          if (kind == SaveFailureKind.single) {
-            ref.read(noticesControllerProvider.notifier).markRead(ids.first);
-          } else {
-            ref.read(noticesControllerProvider.notifier).markAllRead();
+          final controller = ref.read(noticesControllerProvider.notifier);
+          switch (kind) {
+            case SaveFailureKind.single:
+              controller.markRead(ids.first);
+            case SaveFailureKind.unread:
+              controller.markUnread(ids.first);
+            case SaveFailureKind.all:
+              controller.markAllRead();
           }
         };
       case RefreshFailed():

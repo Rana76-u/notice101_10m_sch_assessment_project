@@ -19,7 +19,9 @@
   },
   "notice": {
     "new_label": "নতুন",
-    "attachment": "সংযুক্তি"
+    "attachment": "সংযুক্তি",
+    "swipe_mark_read": "পঠিত",
+    "swipe_mark_unread": "অপঠিত"
   },
   "time": {
     "just_now": "এইমাত্র",
@@ -45,8 +47,10 @@
   "snackbar": {
     "mark_read_failed": "পঠিত হিসেবে চিহ্নিত করা যায়নি",
     "mark_all_failed": "সব পঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "mark_unread_failed": "অপঠিত হিসেবে চিহ্নিত করা যায়নি",
     "refresh_failed": "বিজ্ঞপ্তি লোড করা যায়নি",
-    "retry": "আবার চেষ্টা"
+    "retry": "আবার চেষ্টা",
+    "undo": "পূর্বাবস্থা"
   },
   "a11y": {
     "unread_count": "{}টি অপঠিত",

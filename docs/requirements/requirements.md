@@ -33,10 +33,12 @@ Users: students (EN or BN), phone, possibly offline. MVP = every “Must have”
 | FR-21 | One screen only; `go_router` with a single route | Confirmed | B-p3 |
 | FR-22 | Mark all read applies to all unread notices regardless of the active filter | Proposed | D-29 |
 | FR-23 | Opening one notice collapses the previously open one | Proposed | D-13 |
-| FR-24 | In the Unread filter an opened notice stays visible until collapsed | Proposed | D-14 |
+| FR-24 | Selecting a different filter collapses the expanded notice and shows only notices matching the selected filter | Confirmed | Owner clarification 2026-12-16; D-14 |
 | FR-25 | Failed refresh with data present → keep list, show snackbar + RETRY | Proposed | D-25 |
-| FR-26 | Bonus: attachment chip when a notice has `link` | Optional | B-p3 |
-| FR-27 | Bonus: swipe to mark read/unread with undo (needs `POST /notices/{id}/unread` extension) | Optional | B-p3 |
+| FR-26 | Bonus: attachment chip when a notice has `link` | Implemented | B-p3 |
+| FR-27 | Bonus: swipe to mark read/unread with undo (needs `POST /notices/{id}/unread` extension) | Implemented | B-p3 |
+| FR-28 | Opening a notice shows a subtle skeleton placeholder before its body text appears | Confirmed | Owner instruction 2026-12-16 |
+| FR-29 | During a retry, show loading skeletons alone; show the load-error view only after the request fails | Confirmed | Owner instruction 2026-12-16 |
 
 ## 3. Non-functional requirements
 | ID | Requirement | Status |

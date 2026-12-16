@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:notice_101/core/l10n/l10n_keys.dart';
 import 'package:notice_101/core/theme/notice_tokens.dart';
 import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:notice_101/features/notices/presentation/providers/notices_providers.dart';
@@ -27,7 +29,8 @@ class NoticesScreen extends ConsumerWidget {
     final showDataControls =
         data != null && data.notices.isNotEmpty && !controllerState.hasError;
     final showLoading = data == null && controllerState.isLoading;
-    final showError = data == null && controllerState.hasError;
+    final showError =
+        data == null && controllerState.hasError && !controllerState.isLoading;
     final showEmpty =
         data != null &&
         data.notices.isEmpty &&
@@ -48,7 +51,8 @@ class NoticesScreen extends ConsumerWidget {
         !controllerState.isLoading &&
         !controllerState.hasError;
     final showStateView =
-        showError || showEmpty || showCaughtUp || showCategoryEmpty;
+        !showLoading &&
+        (showError || showEmpty || showCaughtUp || showCategoryEmpty);
 
     return NoticesFeedbackListener(
       child: Scaffold(
@@ -124,13 +128,80 @@ class NoticesScreen extends ConsumerWidget {
                             padding: EdgeInsets.only(
                               bottom: context.tokens.spaceMd,
                             ),
-                            child: _NoticeListItem(
-                              notice: notice,
-                              serverTime: data.serverTime,
-                              serverUtcOffset: data.serverUtcOffset,
-                              isExpanded: isExpanded,
-                              onTap: () =>
-                                  _toggleNotice(ref, notice, expandedId),
+                            child: Dismissible(
+                              key: ValueKey('dismiss_notice_${notice.id}'),
+                              direction: notice.isRead
+                                  ? DismissDirection.endToStart
+                                  : DismissDirection.startToEnd,
+                              background: notice.isRead
+                                  ? const SizedBox.shrink()
+                                  : const _SwipeBackground(
+                                      labelKey: L10nKeys.swipeMarkRead,
+                                      alignment: Alignment(-1, 0),
+                                    ),
+                              secondaryBackground: notice.isRead
+                                  ? const _SwipeBackground(
+                                      labelKey: L10nKeys.swipeMarkUnread,
+                                      alignment: Alignment(1, 0),
+                                    )
+                                  : const SizedBox.shrink(),
+                              confirmDismiss: (_) async {
+                                final controller = ref.read(
+                                  noticesControllerProvider.notifier,
+                                );
+                                if (notice.isRead) {
+                                  await controller.markUnread(notice.id);
+                                } else {
+                                  await controller.markRead(notice.id);
+                                }
+                                return true;
+                              },
+                              onDismissed: (_) {
+                                final messenger = ScaffoldMessenger.of(context);
+                                messenger
+                                  ..hideCurrentSnackBar()
+                                  ..showSnackBar(
+                                    SnackBar(
+                                      duration: const Duration(seconds: 6),
+                                      content: Text(
+                                        context.tr(
+                                          notice.isRead
+                                              ? L10nKeys.swipeMarkUnread
+                                              : L10nKeys.swipeMarkRead,
+                                        ),
+                                      ),
+                                      action: SnackBarAction(
+                                        label: context.tr(
+                                          L10nKeys.snackbarUndo,
+                                        ),
+                                        onPressed: () {
+                                          final controller = ref.read(
+                                            noticesControllerProvider.notifier,
+                                          );
+                                          if (notice.isRead) {
+                                            controller.markRead(
+                                              notice.id,
+                                              allowPending: true,
+                                            );
+                                          } else {
+                                            controller.markUnread(
+                                              notice.id,
+                                              allowPending: true,
+                                            );
+                                          }
+                                        },
+                                      ),
+                                    ),
+                                  );
+                              },
+                              child: _NoticeListItem(
+                                notice: notice,
+                                serverTime: data.serverTime,
+                                serverUtcOffset: data.serverUtcOffset,
+                                isExpanded: isExpanded,
+                                onTap: () =>
+                                    _toggleNotice(ref, notice, expandedId),
+                              ),
                             ),
                           );
                         },
@@ -158,6 +229,30 @@ class NoticesScreen extends ConsumerWidget {
     if (!notice.isRead) {
       ref.read(noticesControllerProvider.notifier).markRead(notice.id);
     }
+  }
+}
+
+class _SwipeBackground extends StatelessWidget {
+  const _SwipeBackground({required this.labelKey, required this.alignment});
+
+  final String labelKey;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return Container(
+      alignment: alignment,
+      padding: EdgeInsets.symmetric(horizontal: tokens.spaceLg),
+      decoration: BoxDecoration(
+        color: tokens.primary,
+        borderRadius: BorderRadius.circular(tokens.cardRadius),
+      ),
+      child: Text(
+        context.tr(labelKey),
+        style: tokens.cardTitle.copyWith(color: tokens.surface),
+      ),
+    );
   }
 }
 

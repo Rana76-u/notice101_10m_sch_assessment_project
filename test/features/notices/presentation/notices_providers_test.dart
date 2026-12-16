@@ -118,42 +118,47 @@ void main() {
     );
   });
 
-  test('filter selectors include the expanded read item in Unread', () async {
-    final repository = _FakeNoticesRepository();
-    final container = ProviderContainer(
-      overrides: [noticesRepositoryProvider.overrideWithValue(repository)],
-    );
-    addTearDown(container.dispose);
-    await container.read(noticesControllerProvider.future);
+  test(
+    'changing filters collapses the expanded item and filters strictly',
+    () async {
+      final repository = _FakeNoticesRepository();
+      final container = ProviderContainer(
+        overrides: [noticesRepositoryProvider.overrideWithValue(repository)],
+      );
+      addTearDown(container.dispose);
+      await container.read(noticesControllerProvider.future);
 
-    expect(container.read(visibleNoticesProvider), hasLength(3));
-    container
-        .read(noticeFilterControllerProvider.notifier)
-        .select(NoticeFilter.exams);
-    expect(container.read(visibleNoticesProvider).map((notice) => notice.id), [
-      'exam-unread',
-      'exam-read',
-    ]);
+      expect(container.read(visibleNoticesProvider), hasLength(3));
+      container
+          .read(noticeFilterControllerProvider.notifier)
+          .select(NoticeFilter.exams);
+      expect(
+        container.read(visibleNoticesProvider).map((notice) => notice.id),
+        ['exam-unread', 'exam-read'],
+      );
 
-    container
-        .read(noticeFilterControllerProvider.notifier)
-        .select(NoticeFilter.classes);
-    expect(container.read(visibleNoticesProvider).map((notice) => notice.id), [
-      'class-read',
-    ]);
+      container
+          .read(expandedNoticeControllerProvider.notifier)
+          .setExpandedId('exam-read');
+      container
+          .read(noticeFilterControllerProvider.notifier)
+          .select(NoticeFilter.classes);
+      expect(container.read(expandedNoticeControllerProvider), isNull);
+      expect(
+        container.read(visibleNoticesProvider).map((notice) => notice.id),
+        ['class-read'],
+      );
 
-    container
-        .read(expandedNoticeControllerProvider.notifier)
-        .setExpandedId('exam-read');
-    container
-        .read(noticeFilterControllerProvider.notifier)
-        .select(NoticeFilter.unread);
-    expect(container.read(visibleNoticesProvider).map((notice) => notice.id), [
-      'exam-unread',
-      'exam-read',
-    ]);
-    expect(container.read(unreadCountProvider), 1);
-  });
+      container
+          .read(noticeFilterControllerProvider.notifier)
+          .select(NoticeFilter.unread);
+      expect(
+        container.read(visibleNoticesProvider).map((notice) => notice.id),
+        ['exam-unread'],
+      );
+      expect(container.read(unreadCountProvider), 1);
+    },
+  );
 
   test(
     'markRead updates immediately and ignores duplicate in-flight calls',
@@ -191,6 +196,29 @@ void main() {
       expect(container.read(noticesEffectsProvider), isNull);
     },
   );
+
+  test('markUnread updates immediately and undo reverses it', () async {
+    final repository = _FakeNoticesRepository();
+    final container = ProviderContainer(
+      overrides: [noticesRepositoryProvider.overrideWithValue(repository)],
+    );
+    addTearDown(container.dispose);
+    await container.read(noticesControllerProvider.future);
+
+    final controller = container.read(noticesControllerProvider.notifier);
+    await controller.markUnread('exam-read');
+
+    var state = container.read(noticesControllerProvider).requireValue;
+    expect(_noticeById(state.notices, 'exam-read').isRead, isFalse);
+    expect(container.read(unreadCountProvider), 2);
+    expect(repository.markUnreadCalls, 1);
+
+    await controller.markRead('exam-read', allowPending: true);
+
+    state = container.read(noticesControllerProvider).requireValue;
+    expect(_noticeById(state.notices, 'exam-read').isRead, isTrue);
+    expect(container.read(unreadCountProvider), 1);
+  });
 
   test(
     'failed markRead rolls back, collapses, and emits a retry effect',
@@ -472,6 +500,7 @@ class _FakeNoticesRepository implements NoticesRepository {
   final NoticesFailure? failure;
   int fetchCalls = 0;
   int markReadCalls = 0;
+  int markUnreadCalls = 0;
   int markAllCalls = 0;
   List<List<String>> markAllRequests = [];
   NoticesSnapshot? responseSnapshot;
@@ -512,7 +541,9 @@ class _FakeNoticesRepository implements NoticesRepository {
   }
 
   @override
-  Future<void> markUnread(String id) async {}
+  Future<void> markUnread(String id) async {
+    markUnreadCalls++;
+  }
 
   static final _snapshot = NoticesSnapshot(
     notices: [

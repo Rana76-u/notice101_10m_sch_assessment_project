@@ -1,6 +1,6 @@
 # PROJECT_STATE — Notice 101
 
-_Last updated: 2026-12-16 (T-064 complete). Update this file at the end of every work session._
+_Last updated: 2026-12-16 (force-stop/relaunch persistence check complete). Update this file at the end of every work session._
 
 ## Current understanding
 Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI must match the wireframes exactly. Mock data only.
@@ -13,7 +13,8 @@ Single-screen Flutter notice board per `docs/reference/Assessment_Brief.pdf`. UI
 - [x] M3 — State complete (T-030 through T-032)
 - [x] **Implementation — M4 UI complete.**
 - [x] **Implementation — M5 states and feedback complete.**
-- [x] **M6 — Quality complete (T-060 through T-064).**
+- [x] **M6 — Quality complete (T-060 through T-065).**
+- [x] **M8 stretch complete (T-080 through T-081): attachment chips and swipe read/unread with undo.**
 
 ## Confirmed (from the brief)
 Stack (Riverpod+codegen, go_router, Dio, freezed, easy_localization), feature folders, screens never import data layer, optimistic read +
@@ -68,10 +69,17 @@ None. T-001 was retried after the SDK became compliant and completed successfull
 - Authored source contains no TODO/FIXME markers or manual `// ignore:` comments. Remaining generated Freezed/Riverpod ignore comments are emitted build artifacts, not authored compatibility suppressions.
 - Architecture, localization key parity, raw-presentation-string and persistence tests are included in the green suite.
 - Persistence is automated by a repository re-instantiation test: mark read, create a new local data source and repository over the same SharedPreferences, fetch, and confirm the notice remains read.
-- A physical force-stop/relaunch check remains a human action because no Android device/emulator is available.
+- Device persistence check passed on the Android 16 `medium_phone` emulator: tapped unread “Exam routine published”; before stopping, the card became Read and unread count fell from 7 to 6. Terminated and relaunched `com.example.notice101_10m_sch_assessment_project`; afterward the same notice remained Read and unread count remained 6.
+
+## T-065 UI behavior corrections
+- Filter chips retain intrinsic widths and wrap horizontally; changing filters collapses the expanded notice and displays only matching items.
+- Expanded notice text appears after a 350 ms pulsing body skeleton. A first-load retry shows only list skeletons while pending and only the error view after failure.
+- Regression coverage passes for chip wrapping, strict filtered results after collapse, delayed body content, and Error → retry Loading → Error presentation.
+- `dart format --set-exit-if-changed .` passes with 64 files unchanged; `flutter analyze` reports no issues; `flutter test --reporter compact` passes all 72 tests.
+- Emulator side-by-side verification was not completed for these changes: Flutter detects `emulator-5554`, but the Mobile CLI device daemon timed out during device discovery. Capture/compare remains a T-072 action.
 
 ## Environment facts to fill in at T-001
-Flutter version: 3.50.3 · Dart: 3.14.3
+Flutter version: 3.50.3 · Dart: 3.14.3 · Persistence device check: Android 16 `medium_phone` emulator (1080×2400 physical px; 360×800 dp)
 Resolved packages: `material_ui` 1.13.0, `flutter_riverpod` 3.5.0, `riverpod_annotation` 4.0.8, `riverpod_generator` 4.0.10, `go_router` 18.2.0, `dio` 5.11.1, `freezed` 4.0.3, `freezed_annotation` 3.1.0, `json_serializable` 6.15.2, `build_runner` 2.17.1, `easy_localization` 3.0.8, `shared_preferences` 2.5.6, `connectivity_plus` 7.3.2, `intl` 0.20.3, `flutter_lints` 6.0.0 · Test device/emulator: _TBD_
 
 ## Risks (top 3 — full list in register)
@@ -79,7 +87,7 @@ R-01 `easy_localization` 3.x ↔ `material_ui` delegate mismatch (spike T-002). 
 R-03 Emoji glyphs differ per platform (wireframe uses Apple-style emoji).
 
 ## Next recommended actions
-M6 is complete through T-064. Move to M7 deliverables: T-070 README, T-071 AI usage log, T-072 screenshots/recording, and T-073 git history. Human-only items remain real-device dark/Bangla capture, force-stop persistence verification, native Bangla review, recording, and final submission.
+M6 is complete through T-065, including the emulator force-stop/relaunch persistence check and UI behavior corrections. Move to M7 deliverables: T-070 README, T-071 AI usage log, T-072 screenshots/recording, and T-073 git history. Human-only items remain real-device dark/Bangla capture, native Bangla review, recording, and final submission.
 
 ## Authoritative documents
 `AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,

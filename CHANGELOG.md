@@ -1,5 +1,12 @@
 # CHANGELOG (documentation package)
 
+## Unreleased — 2026-12-16
+- Implemented swipe-to-read and swipe-to-unread with a six-second UNDO Snackbar; added unread rollback feedback and localized EN/BN labels.
+- Expanded mock linked notices so attachment chips can be tested across multiple categories and read states.
+- Fixed filter chip tap targets so they retain intrinsic widths and wrap horizontally as shown in WF-1.
+- Changing filters now closes the expanded notice so only matching items remain visible; opening a notice still shows a brief pulsing body skeleton before its text appears.
+- Made retry loading skeletons exclusive from the load-error view until a retry fails.
+
 ## 1.0.0 — 2026-12-14
 - Initial documentation set generated from `Assessment_Brief.pdf` using the `MASTER_PROMPT.md` process.
 - Extracted the two wireframe images from the PDF at native resolution; produced per-frame crops (`docs/reference/wireframes/`).

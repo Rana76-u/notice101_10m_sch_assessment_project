@@ -323,3 +323,35 @@ T-064 Quality gate. #attachment:tasks.md”
 - **Produced:** completed T-064 with restored package resolution, exact workspace formatting, clean Flutter analysis, 72 passing tests, source cleanup checks, and an explicit repository re-instantiation persistence test; recorded the physical force-stop/relaunch step as a human action.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `test/features/notices/data/notices_repository_impl_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 33 — 2026-12-16 — UI behavior correction prompt
+- **Prompt (verbatim):** “[AGENTS.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/AGENTS.md)
+- In the [Assessment Brief.pdf](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/Assessment%20Brief.pdf) The filtering chips are in horizontal or row format [Pasted Image](file:///c%3A/Users/rafiq/AppData/Roaming/Code/User/workspaceStorage/vscode-chat-images/image-1797381959602.png)  but in the app we have in vertical or column format [Pasted Image 2](file:///c%3A/Users/rafiq/AppData/Roaming/Code/User/workspaceStorage/vscode-chat-images/image-1797382003152.png) . It should be exactly as how it was demonstrated in pdf's wireframe design.
+- While viewing a notification, add a subtle delay before it shows the content and in the delay or data loading phase, show a skeleton shimmer loading effect placeholder.
+- A notification stays open and visible, when we click/change the filtering options, while a notification is in view state.
+- While transitioning from offline to online the app UI shows this [Pasted Image 3](file:///c%3A/Users/rafiq/AppData/Roaming/Code/User/workspaceStorage/vscode-chat-images/image-1797382796677.png) but it should only show the skeleton shimmer loading effect placeholder while it's loading and only show the "Couldn't load notices" when it fails to load the notices.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** aligned filter chips to horizontal wrapping, retained the expanded notice across filter changes, added the delayed body skeleton, and made retry loading/error views mutually exclusive; added focused regression coverage and updated behavior documentation.
+- **Files touched:** `CHANGELOG.md`, `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`, `docs/architecture/system_architecture.md`, `docs/decisions/decision_register.md`, `docs/design/screen_specifications.md`, `docs/planning/tasks.md`, `docs/requirements/requirements.md`, `docs/testing/testing_strategy.md`, `lib/features/notices/presentation/providers/notices_providers.dart`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/filter_chips.dart`, `lib/features/notices/presentation/widgets/notice_body.dart`, `lib/features/notices/presentation/widgets/skeleton_list.dart`, `test/features/notices/presentation/notices_header_filter_test.dart`, `test/features/notices/presentation/notices_providers_test.dart`, `test/features/notices/presentation/notices_screen_test.dart`
+- **Human edits/rejections:** none recorded.
+
+## Entry 34 — 2026-12-16 — filter behavior clarification
+- **Prompt (verbatim):** “while clicking on a notification to view content, it is in view state, but a notification should not stay open and visible, when we change the filtering options. Filtering option should show only the filtered data matching data.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** changed filter selection to collapse an expanded notice when switching to a different filter, restored strict matching results after a filter change, and updated the regression test and decision/docs to supersede the prior behavior.
+- **Files touched:** `CHANGELOG.md`, `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`, `docs/architecture/system_architecture.md`, `docs/decisions/decision_register.md`, `docs/design/screen_specifications.md`, `docs/planning/tasks.md`, `docs/requirements/requirements.md`, `docs/testing/testing_strategy.md`, `lib/features/notices/presentation/providers/notices_providers.dart`, `test/features/notices/presentation/notices_providers_test.dart`, `test/features/notices/presentation/notices_screen_test.dart`
+- **Human edits/rejections:** none recorded.
+
+## Entry 35 — 2026-12-16 — bonus implementation status check
+- **Prompt (verbatim):** “[AGENTS.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/AGENTS.md) Is the bonus(optional) part mentioned in the [Assessment Brief.pdf](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/Assessment%20Brief.pdf) file done/implemented? [Pasted Image](file:///c%3A/Users/rafiq/AppData%2FRoaming/Code/User/workspaceStorage/vscode-chat-images/image-1797384962691.png)”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** inspected the bonus requirements, implementation files, task list, and project state; reported which optional items are implemented and which remain incomplete.
+- **Files touched:** `docs/AI_USAGE_LOG.md`
+- **Human edits/rejections:** none recorded.
+
+## Entry 36 — 2026-12-16 — swipe bonus implementation prompt
+- **Prompt (verbatim):** “Ok, implement the swipe-to-read/unread with undo. Update the mock data to test the attachment chips.”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** implementing swipe read/unread actions with optimistic state, undo Snackbar, unread rollback feedback, and expanded mock attachment coverage.
+- **Files touched:** `assets/mock/notices.json`, `assets/translations/en.json`, `assets/translations/bn.json`, `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `lib/core/l10n/l10n_keys.dart`, `lib/features/notices/presentation/providers/notices_providers.dart`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/notices_feedback_listener.dart`, `test/features/notices/presentation/notices_providers_test.dart`
+- **Human edits/rejections:** none recorded.

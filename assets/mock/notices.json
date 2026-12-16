@@ -19,7 +19,8 @@
       "body_en": "Classes will be off on Monday for the national holiday.",
       "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
       "published_at": "2026-12-07T11:59:59+06:00",
-      "is_read": true
+      "is_read": true,
+      "link": "https://example.com/notices/national-holiday"
     },
     {
       "id": "n_003",
@@ -39,7 +40,8 @@
       "body_en": "Update the app to get the latest fixes and features.",
       "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
       "published_at": "2026-12-03T17:30:00+06:00",
-      "is_read": true
+      "is_read": true,
+      "link": "https://example.com/app/version-notes"
     },
     {
       "id": "n_005",
@@ -91,7 +93,8 @@
       "body_en": "The library will stay open until 8 PM on weekdays during exam weeks.",
       "body_bn": "পরীক্ষার সপ্তাহগুলোতে কর্মদিবসে লাইব্রেরি রাত ৮টা পর্যন্ত খোলা থাকবে।",
       "published_at": "2026-12-01T13:00:00+06:00",
-      "is_read": false
+      "is_read": false,
+      "link": "https://example.com/library/hours"
     },
     {
       "id": "n_010",
@@ -111,7 +114,8 @@
       "body_en": "Results are out. Open your report card to see your marks and class rank.",
       "body_bn": "ফলাফল প্রকাশিত হয়েছে। আপনার নম্বর ও ক্লাসের র‍্যাঙ্ক দেখতে রিপোর্ট কার্ড খুলুন।",
       "published_at": "2026-11-28T15:00:00+06:00",
-      "is_read": true
+      "is_read": true,
+      "link": "https://example.com/exams/model-test-1-results"
     },
     {
       "id": "n_012",

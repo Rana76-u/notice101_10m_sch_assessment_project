@@ -19,7 +19,9 @@
   },
   "notice": {
     "new_label": "New",
-    "attachment": "Attachment"
+    "attachment": "Attachment",
+    "swipe_mark_read": "Read",
+    "swipe_mark_unread": "Unread"
   },
   "time": {
     "just_now": "Just now",
@@ -45,8 +47,10 @@
   "snackbar": {
     "mark_read_failed": "Couldn't mark as read",
     "mark_all_failed": "Couldn't mark all as read",
+    "mark_unread_failed": "Couldn't mark as unread",
     "refresh_failed": "Couldn't load notices",
-    "retry": "RETRY"
+    "retry": "RETRY",
+    "undo": "UNDO"
   },
   "a11y": {
     "unread_count": "{} unread",

@@ -15,6 +15,8 @@ abstract final class L10nKeys {
 
   static const noticeNewLabel = 'notice.new_label';
   static const noticeAttachment = 'notice.attachment';
+  static const swipeMarkRead = 'notice.swipe_mark_read';
+  static const swipeMarkUnread = 'notice.swipe_mark_unread';
 
   static const timeJustNow = 'time.just_now';
   static const timeMinutesAgo = 'time.minutes_ago';
@@ -31,8 +33,10 @@ abstract final class L10nKeys {
 
   static const snackbarMarkReadFailed = 'snackbar.mark_read_failed';
   static const snackbarMarkAllFailed = 'snackbar.mark_all_failed';
+  static const snackbarMarkUnreadFailed = 'snackbar.mark_unread_failed';
   static const snackbarRefreshFailed = 'snackbar.refresh_failed';
   static const snackbarRetry = 'snackbar.retry';
+  static const snackbarUndo = 'snackbar.undo';
 
   static const unreadCount = 'a11y.unread_count';
   static const unreadPrefix = 'a11y.unread_prefix';
