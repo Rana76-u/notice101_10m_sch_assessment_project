@@ -60,10 +60,10 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 - [x] **T-065 UI behavior corrections.** *Deps:* T-042, T-050, T-051. Keep filter chips in horizontal Wrap rows, collapse the expanded notice when filters change so only matching notices remain visible, show a short pulsing body skeleton before notice text, and keep retry loading skeletons exclusive from the error view. *Tests:* TC-29…TC-32. *Accept:* targeted tests and all quality gates pass.
 
 ## M7 — Deliverables
-- [ ] **T-070 README.** From `docs/templates/README.template.md`: how to run, key decisions (link the register), what was cut, what I'd do with more time, file map (every file in one line — the owner must be able to explain each), debug tools how-to, verification of the three states.
-- [ ] **T-071 AI usage log.** Complete `docs/AI_USAGE_LOG.md` (all prompts, one by one, verbatim). Link from README.
+- [x] **T-070 README.** From `docs/templates/README.template.md`: how to run, key decisions (link the register), what was cut, what I'd do with more time, file map (every file in one line — the owner must be able to explain each), debug tools how-to, verification of the three states.
+- [x] **T-071 AI usage log.** Complete `docs/AI_USAGE_LOG.md` (all prompts, one by one, verbatim). Link from README.
 - [ ] **T-072 Screenshots + 30 s recording.** All six frames (+ optional bn/dark) on **one phone**; recording script in `testing_strategy.md` §6. If the agent cannot run an emulator, list this as a human action in `PROJECT_STATE.md`.
-- [ ] **T-073 Git history.** ≥ 3 meaningful commits (target 6–8, Conventional Commits), each building clean. Do not push.
+- [x] **T-073 Git history.** ≥ 3 meaningful commits (target 6–8, Conventional Commits), each building clean. Do not push.
 
 ## M8 — Stretch (only after M7)
 - [x] **T-080 Attachment chip** for notices with `link` (inside the body block; display-only unless `url_launcher` is approved). *Refs:* FR-26.

@@ -324,7 +324,6 @@ T-064 Quality gate. #attachment:tasks.md”
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`, `test/features/notices/data/notices_repository_impl_test.dart`
 - **Human edits/rejections:** none recorded.
 
-<<<<<<< HEAD
 ## Entry 33 — 2026-12-16 — UI behavior correction prompt
 - **Prompt (verbatim):** “[AGENTS.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/AGENTS.md)
 - In the [Assessment Brief.pdf](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/Assessment%20Brief.pdf) The filtering chips are in horizontal or row format [Pasted Image](file:///c%3A/Users/rafiq/AppData/Roaming/Code/User/workspaceStorage/vscode-chat-images/image-1797381959602.png)  but in the app we have in vertical or column format [Pasted Image 2](file:///c%3A/Users/rafiq/AppData/Roaming/Code/User/workspaceStorage/vscode-chat-images/image-1797382003152.png) . It should be exactly as how it was demonstrated in pdf's wireframe design.
@@ -377,11 +376,17 @@ T-064 Quality gate. #attachment:tasks.md”
 - **Produced:** kept the notice rendered with unread styling immediately after swipe; the row temporarily switches to a non-dismissible rendering until the Undo snackbar closes, preserving safe refresh and undo behavior.
 - **Files touched:** `CHANGELOG.md`, `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`, `docs/design/screen_specifications.md`, `docs/testing/testing_strategy.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `test/features/notices/presentation/swipe_dismissible_test.dart`
 - **Human edits/rejections:** none recorded.
-=======
-## Entry 33 — 2026-12-16 — force-stop/relaunch persistence check
+
+## Entry 40 — 2026-12-16 — force-stop/relaunch persistence check
 - **Prompt (verbatim):** “So, can you do this task: force-stop/relaunch device check.”
 - **Tool/model:** Copilot SDK in VS Code with Android device automation tools.
 - **Produced:** on the Android 16 `medium_phone` emulator, marked “Exam routine published” read, terminated and relaunched the Flutter app, and verified the same notice remained read with the unread count still at 6.
 - **Files touched:** `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`
 - **Human edits/rejections:** none recorded.
->>>>>>> 446d7ca342e5e5e1252836f4b25e333f49e646fa
+
+## Entry 41 — 2026-12-16 — M7 deliverables prompt
+- **Prompt (verbatim):** “Proceed with M7 — Deliverables”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** updating the README, AI usage log, deliverable task status, project handoff, and completing the M7 screenshot/recording and git-history verification where the local environment permits.
+- **Files touched:** `README.md`, `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`
+- **Human edits/rejections:** none recorded.
