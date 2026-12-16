@@ -2,6 +2,39 @@
 
 Notice 101 is a calm, single-screen Flutter notice board for Android and iOS. It fetches 12 mock notices, shows unread state, expands notices in place, marks reads optimistically, rolls back failed saves, and persists read overrides locally.
 
+## See the app
+
+<p align="center">
+  <img src="docs/screenshots/01_notices.png" width="300" alt="Notice 101 notice list">
+</p>
+
+<p align="center">
+  <a href="docs/screenshots/30s_Screen_Recording.webm">Watch or download the 30-second app demo (WebM)</a>
+</p>
+
+<details>
+<summary>View all six app states</summary>
+
+| Notice opened | Save rollback |
+|---|---|
+| <img src="docs/screenshots/02_notice_opened_in_place.png" width="260" alt="Notice expanded in place"> | <img src="docs/screenshots/03_save_failed_rollback.png" width="260" alt="Failed save rolled back with retry snackbar"> |
+
+| Loading | Empty |
+|---|---|
+| <img src="docs/screenshots/04_loading.png" width="260" alt="Loading skeletons"> | <img src="docs/screenshots/05_empty.png" width="260" alt="Empty notices state"> |
+
+| Error | |
+|---|---|
+| <img src="docs/screenshots/06_error.png" width="260" alt="Load error with retry"> | |
+
+</details>
+
+## Try it on Android
+
+There is no public APK release yet. Check [GitHub Releases](https://github.com/Rana76-u/notice101_10m_sch_assessment_project/releases) for a downloadable build when one is published.
+
+To build locally, run `flutter build apk --release`; the output is `build/app/outputs/flutter-apk/app-release.apk`. The current Android configuration signs release builds with the debug key and uses a sample application ID, so this output is for evaluation only. Before publishing an APK, set a unique application ID and configure a private release-signing key; never commit the signing key or its passwords. Upload the signed APK to a GitHub Release instead of committing it to the source repository.
+
 ## How to run
 
 Requires the verified toolchain: Flutter 3.50.3 and Dart 3.14.3.
@@ -61,13 +94,14 @@ No real backend, keys, analytics, authentication, random failures, or separate d
 
 ## What I would do with more time
 
-- Replace mock connectivity checks with a real backend and pagination.
-- Add golden tests with a pinned Bangla font.
-- Have a native Bangla speaker review draft translations.
-- Add tablet layouts and richer responsive breakpoints.
-- Add coverage reports and visual-regression automation.
-- Improve offline reachability detection beyond interface-state reporting.
-- Add analytics-free crash reporting only if deployment requires it.
+- 1. I'll improve the connectivity checks.
+- 2. Add a real backend .
+- 3. Paginations while fetching the data from API & in the UI.
+- 4. Add pinned Bangla font toggling options.
+- 5. Add tablet and other possible layouts and improved responsiveness .
+- 6. Improve offline reachability detection.
+- 7. Add/Improve offline/online real-time data sync.
+- 8. Add analytical reporting.
 
 ## Project map
 
@@ -161,6 +195,4 @@ Last recorded quality gate: formatting, analysis, and all 72 tests were green.
 
 All prompts are recorded in [docs/AI_USAGE_LOG.md](docs/AI_USAGE_LOG.md). AI output is checked by formatting, analysis, tests, source/layer scans, wireframe comparison, and emulator checks.
 
-## Screenshots and recording
-
-Required captures: `docs/screenshots/01_notices.png` through `docs/screenshots/06_error.png`. The 30-second recording is `docs/screenshots/30s_Screen_Recording.webm`; the [30-second script](docs/testing/testing_strategy.md) is the capture guide.
+The [30-second recording script](docs/testing/testing_strategy.md) is the capture guide for the linked demo video.

@@ -101,6 +101,7 @@ M6 is complete through T-065, including the emulator force-stop/relaunch persist
 - T-071 AI usage log completed and merge-conflict markers removed.
 - T-073 git history completed: the repository has 37 commits, including meaningful Conventional Commit entries, and no push or remote rewrite was performed.
 - T-072 completed: all six required PNG frames exist in `docs/screenshots/` at 1080×2400, and `30s_Screen_Recording.webm` is present for the 30-second recording.
+- Public distribution remains an owner action: the GitHub repository has no releases yet. The local release-mode APK uses the debug signing key and sample application ID; configure production signing and a unique ID before publishing an APK to GitHub Releases. Screenshots and the demo recording are already tracked in the repository.
 
 ## Authoritative documents
 `AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,
