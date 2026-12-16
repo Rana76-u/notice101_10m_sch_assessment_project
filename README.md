@@ -163,4 +163,4 @@ All prompts are recorded in [docs/AI_USAGE_LOG.md](docs/AI_USAGE_LOG.md). AI out
 
 ## Screenshots and recording
 
-Capture targets: `docs/screenshots/01_notices.png` through `docs/screenshots/06_error.png`, optional dark/Bangla/caught-up frames, and `docs/screenshots/demo.mp4`. The [30-second script](docs/testing/testing_strategy.md) is the capture guide.
+Required captures: `docs/screenshots/01_notices.png` through `docs/screenshots/06_error.png`. The 30-second recording is `docs/screenshots/30s_Screen_Recording.webm`; the [30-second script](docs/testing/testing_strategy.md) is the capture guide.

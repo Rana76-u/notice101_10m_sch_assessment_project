@@ -62,7 +62,7 @@ Independent tasks (can run in parallel): T-010 ∥ T-011; T-021 ∥ T-022; T-050
 ## M7 — Deliverables
 - [x] **T-070 README.** From `docs/templates/README.template.md`: how to run, key decisions (link the register), what was cut, what I'd do with more time, file map (every file in one line — the owner must be able to explain each), debug tools how-to, verification of the three states.
 - [x] **T-071 AI usage log.** Complete `docs/AI_USAGE_LOG.md` (all prompts, one by one, verbatim). Link from README.
-- [ ] **T-072 Screenshots + 30 s recording.** All six frames (+ optional bn/dark) on **one phone**; recording script in `testing_strategy.md` §6. If the agent cannot run an emulator, list this as a human action in `PROJECT_STATE.md`.
+- [x] **T-072 Screenshots + 30 s recording.** All six frames (+ optional bn/dark) on **one phone**; recording script in `testing_strategy.md` §6. If the agent cannot run an emulator, list this as a human action in `PROJECT_STATE.md`.
 - [x] **T-073 Git history.** ≥ 3 meaningful commits (target 6–8, Conventional Commits), each building clean. Do not push.
 
 ## M8 — Stretch (only after M7)

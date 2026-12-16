@@ -47,14 +47,14 @@ None. T-001 was retried after the SDK became compliant and completed successfull
 - Source comparison against WF-1…WF-6 is complete for F-01…F-12: header/title/chips/cards/body/snackbar/loading/empty/error/surface details all match the implemented screen spec. No wireframe-visible implementation difference was found in the direct widget/source pass.
 - Checklist result: F-01 ✔, F-02 ✔, F-03 ✔, F-04 ✔, F-05 ✔, F-06 ✔, F-07 ✔, F-08 ✔, F-09 ✔, F-10 ✔, F-11 ✔, F-12 ✔.
 - Intentional proposed deviations already recorded in `docs/decisions/decision_register.md`: unread badge inside the Unread chip (D-11), opened body outside the border (D-12), collapse on failed save (D-15), and Retry without re-expanding (D-16).
-- Human-only item: no Android emulator or 360–393 dp Android device was available in this environment, so side-by-side phone screenshots and emulator-based side-by-side crops remain a capture action for T-072. The web runner was also unavailable because web support is not configured.
+- Device screenshots for all six frames were supplied under `docs/screenshots/` and verified as 1080×2400 PNG files. These provide phone-scale captures for the implemented loading, list, opened, rollback, empty, and error states.
 
 ## T-061 dark mode
 - Dark frame coverage now pumps WF-1/WF-2/WF-3-style list, opened, rollback, WF-4 loading, WF-5 empty, and WF-6 error layouts at 360×800 dp under `ThemeMode.dark`.
 - The dark token snapshot remains unchanged because the proposed D-21 values meet the documented frame contrast targets.
 - Verified pairs: ink/background ≥12:1, muted/background ≥7:1, muted/card surface ≥6:1, primary/background ≥6:1, snackbar text/background ≥8:1, and snackbar action/background ≥5:1.
 - No dark-mode token change was required.
-- Real-device dark screenshots remain a human capture item for T-072; no Android emulator or 360–393 dp device was available.
+- Dark/Bangla optional captures remain outside the T-072 required-frame set.
 
 ## T-062 Bangla pass
 - Added 360×800 dp Bangla frame coverage for list/opened/loading/empty/caught-up/error layouts.
@@ -83,7 +83,7 @@ None. T-001 was retried after the SDK became compliant and completed successfull
 - Expanded notice text appears after a 350 ms pulsing body skeleton. A first-load retry shows only list skeletons while pending and only the error view after failure.
 - Regression coverage passes for chip wrapping, strict filtered results after collapse, delayed body content, and Error → retry Loading → Error presentation.
 - `dart format --set-exit-if-changed .` passes with 64 files unchanged; `flutter analyze` reports no issues; `flutter test --reporter compact` passes all 72 tests.
-- Emulator side-by-side verification was not completed for these changes: Flutter detects `emulator-5554`, but the Mobile CLI device daemon timed out during device discovery. Capture/compare remains a T-072 action.
+- Required phone-scale PNG captures and the recording have been supplied under `docs/screenshots/`.
 
 ## Environment facts to fill in at T-001
 Flutter version: 3.50.3 · Dart: 3.14.3 · Persistence device check: Android 16 `medium_phone` emulator (1080×2400 physical px; 360×800 dp)
@@ -100,7 +100,7 @@ M6 is complete through T-065, including the emulator force-stop/relaunch persist
 - T-070 README completed.
 - T-071 AI usage log completed and merge-conflict markers removed.
 - T-073 git history completed: the repository has 37 commits, including meaningful Conventional Commit entries, and no push or remote rewrite was performed.
-- T-072 emulator capture is partially complete on `emulator-5554`: release-build screenshots exist for `01_notices`, `02_notice_opened_in_place`, `04_loading`, and `06_error`. Capture/re-capture of `03_save_failed_rollback`, `05_empty`, the final optional dark/Bangla frames, and a verified 30-second recording remains a human/device-capture action. No invalid or misconfigured captures are to be claimed as complete.
+- T-072 completed: all six required PNG frames exist in `docs/screenshots/` at 1080×2400, and `30s_Screen_Recording.webm` is present for the 30-second recording.
 
 ## Authoritative documents
 `AGENTS.md`, `PROJECT_BRIEF.md`, `docs/reference/Assessment_Brief.pdf`, `docs/design/*`, `docs/requirements/requirements.md`,

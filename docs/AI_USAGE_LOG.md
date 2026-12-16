@@ -390,3 +390,10 @@ T-064 Quality gate. #attachment:tasks.md”
 - **Produced:** updating the README, AI usage log, deliverable task status, project handoff, and completing the M7 screenshot/recording and git-history verification where the local environment permits.
 - **Files touched:** `README.md`, `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `PROJECT_STATE.md`
 - **Human edits/rejections:** none recorded.
+
+## Entry 42 — 2026-12-16 — screenshots and recording added
+- **Prompt (verbatim):** “[AGENTS.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/AGENTS.md) [tasks.md](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/docs/planning/tasks.md#L65) I have added the screenshots and recording in [screenshots](file:///e%3A/02_Development/Projects/10M%20School%20Assessment%20Project/notice101_10m_sch_assessment_project/docs/screenshots)”
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** verified all six required 1080×2400 PNG captures and the 30-second WebM recording; marked T-072 complete and updated README and project state.
+- **Files touched:** `README.md`, `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`
+- **Human edits/rejections:** added the screenshots and recording assets.
