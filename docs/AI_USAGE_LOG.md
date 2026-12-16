@@ -362,3 +362,10 @@ T-064 Quality gate. #attachment:tasks.md”
 - **Produced:** confirmed emulator access through adb, built and ran the latest app on `emulator-5554`, reproduced swipe/refresh/restart behavior without a UI error, and added unread-persistence regression tests.
 - **Files touched:** `docs/AI_USAGE_LOG.md`, `PROJECT_STATE.md`, `test/features/notices/data/notices_repository_impl_test.dart`, `test/features/notices/data/mock_api_adapter_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 38 — 2026-12-16 — dismissed Dismissible refresh assertion
+- **Prompt (verbatim):** “After swipe to unread, the notification disappeared & then doing a swipe down to refresh, this error occured attachment:Pasted text #1” followed by the Flutter assertion that a dismissed `Dismissible` remained in the widget tree.
+- **Tool/model:** Copilot SDK in VS Code.
+- **Produced:** delayed the read-state mutation until dismissal completes, excluded the dismissed row from the list until the Undo snackbar closes, and added a regression for refresh during that interval and Undo restoration.
+- **Files touched:** `CHANGELOG.md`, `PROJECT_STATE.md`, `docs/AI_USAGE_LOG.md`, `docs/design/screen_specifications.md`, `docs/testing/testing_strategy.md`, `lib/features/notices/presentation/screens/notices_screen.dart`, `test/features/notices/presentation/swipe_dismissible_test.dart`
+- **Human edits/rejections:** none recorded.

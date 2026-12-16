@@ -15,16 +15,26 @@ import 'package:notice_101/features/notices/presentation/widgets/notices_feedbac
 import 'package:notice_101/features/notices/presentation/widgets/skeleton_list.dart';
 import 'package:notice_101/features/notices/presentation/widgets/state_view.dart';
 
-class NoticesScreen extends ConsumerWidget {
+class NoticesScreen extends ConsumerStatefulWidget {
   const NoticesScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<NoticesScreen> createState() => _NoticesScreenState();
+}
+
+class _NoticesScreenState extends ConsumerState<NoticesScreen> {
+  final _dismissedIds = <String>{};
+
+  @override
+  Widget build(BuildContext context) {
     final controllerState = ref.watch(noticesControllerProvider);
     final unreadCount = ref.watch(unreadCountProvider);
     final filter = ref.watch(noticeFilterControllerProvider);
     final data = controllerState.value;
     final visibleNotices = ref.watch(visibleNoticesProvider);
+    final displayedNotices = visibleNotices
+        .where((notice) => !_dismissedIds.contains(notice.id))
+        .toList(growable: false);
     final expandedId = ref.watch(expandedNoticeControllerProvider);
     final showDataControls =
         data != null && data.notices.isNotEmpty && !controllerState.hasError;
@@ -119,9 +129,9 @@ class NoticesScreen extends ConsumerWidget {
                           .refresh(),
                       child: ListView.builder(
                         padding: EdgeInsets.zero,
-                        itemCount: visibleNotices.length,
+                        itemCount: displayedNotices.length,
                         itemBuilder: (context, index) {
-                          final notice = visibleNotices[index];
+                          final notice = displayedNotices[index];
                           final isExpanded = expandedId == notice.id;
                           return Padding(
                             key: ValueKey('notice_list_item_${notice.id}'),
@@ -145,54 +155,51 @@ class NoticesScreen extends ConsumerWidget {
                                       alignment: Alignment(1, 0),
                                     )
                                   : const SizedBox.shrink(),
-                              confirmDismiss: (_) async {
+                              onDismissed: (_) {
+                                setState(() => _dismissedIds.add(notice.id));
                                 final controller = ref.read(
                                   noticesControllerProvider.notifier,
                                 );
                                 if (notice.isRead) {
-                                  await controller.markUnread(notice.id);
+                                  controller.markUnread(notice.id);
                                 } else {
-                                  await controller.markRead(notice.id);
+                                  controller.markRead(notice.id);
                                 }
-                                return true;
-                              },
-                              onDismissed: (_) {
+
                                 final messenger = ScaffoldMessenger.of(context);
-                                messenger
-                                  ..hideCurrentSnackBar()
-                                  ..showSnackBar(
-                                    SnackBar(
-                                      duration: const Duration(seconds: 6),
-                                      content: Text(
-                                        context.tr(
-                                          notice.isRead
-                                              ? L10nKeys.swipeMarkUnread
-                                              : L10nKeys.swipeMarkRead,
-                                        ),
-                                      ),
-                                      action: SnackBarAction(
-                                        label: context.tr(
-                                          L10nKeys.snackbarUndo,
-                                        ),
-                                        onPressed: () {
-                                          final controller = ref.read(
-                                            noticesControllerProvider.notifier,
-                                          );
-                                          if (notice.isRead) {
-                                            controller.markRead(
-                                              notice.id,
-                                              allowPending: true,
-                                            );
-                                          } else {
-                                            controller.markUnread(
-                                              notice.id,
-                                              allowPending: true,
-                                            );
-                                          }
-                                        },
+                                messenger.hideCurrentSnackBar();
+                                final snackbar = messenger.showSnackBar(
+                                  SnackBar(
+                                    duration: const Duration(seconds: 6),
+                                    content: Text(
+                                      context.tr(
+                                        notice.isRead
+                                            ? L10nKeys.swipeMarkUnread
+                                            : L10nKeys.swipeMarkRead,
                                       ),
                                     ),
-                                  );
+                                    action: SnackBarAction(
+                                      label: context.tr(L10nKeys.snackbarUndo),
+                                      onPressed: () {
+                                        _restoreDismissed(notice.id);
+                                        if (notice.isRead) {
+                                          controller.markRead(
+                                            notice.id,
+                                            allowPending: true,
+                                          );
+                                        } else {
+                                          controller.markUnread(
+                                            notice.id,
+                                            allowPending: true,
+                                          );
+                                        }
+                                      },
+                                    ),
+                                  ),
+                                );
+                                snackbar.closed.then((_) {
+                                  _restoreDismissed(notice.id);
+                                });
                               },
                               child: _NoticeListItem(
                                 notice: notice,
@@ -214,6 +221,13 @@ class NoticesScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  void _restoreDismissed(String id) {
+    if (!mounted || !_dismissedIds.contains(id)) {
+      return;
+    }
+    setState(() => _dismissedIds.remove(id));
   }
 
   void _toggleNotice(WidgetRef ref, Notice notice, String? expandedId) {
