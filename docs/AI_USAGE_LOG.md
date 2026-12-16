@@ -355,3 +355,10 @@ T-064 Quality gate. #attachment:tasks.md”
 - **Produced:** implementing swipe read/unread actions with optimistic state, undo Snackbar, unread rollback feedback, and expanded mock attachment coverage.
 - **Files touched:** `assets/mock/notices.json`, `assets/translations/en.json`, `assets/translations/bn.json`, `docs/AI_USAGE_LOG.md`, `docs/planning/tasks.md`, `lib/core/l10n/l10n_keys.dart`, `lib/features/notices/presentation/providers/notices_providers.dart`, `lib/features/notices/presentation/screens/notices_screen.dart`, `lib/features/notices/presentation/widgets/notices_feedback_listener.dart`, `test/features/notices/presentation/notices_providers_test.dart`
 - **Human edits/rejections:** none recorded.
+
+## Entry 37 — 2026-12-16 — unread swipe refresh crash investigation
+- **Prompt (verbatim):** “After making a notice unread with swipe and refreshed the app is halted with UI error. Solve it. Access the emulator. Let me know if you can access the app on emulator or not.”
+- **Tool/model:** Copilot SDK in VS Code; direct adb access and Android emulator `emulator-5554`.
+- **Produced:** confirmed emulator access through adb, built and ran the latest app on `emulator-5554`, reproduced swipe/refresh/restart behavior without a UI error, and added unread-persistence regression tests.
+- **Files touched:** `docs/AI_USAGE_LOG.md`, `PROJECT_STATE.md`, `test/features/notices/data/notices_repository_impl_test.dart`, `test/features/notices/data/mock_api_adapter_test.dart`
+- **Human edits/rejections:** none recorded.

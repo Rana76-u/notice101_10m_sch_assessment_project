@@ -96,6 +96,21 @@ void main() {
     },
   );
 
+  test('POST unread persists to the next GET', () async {
+    await dio.post<Map<String, dynamic>>('/notices/n_002/read');
+    final unread = await dio.post<Map<String, dynamic>>(
+      '/notices/n_002/unread',
+    );
+    expect(unread.data!['is_read'], false);
+
+    final snapshot = await dio.get<Map<String, dynamic>>('/notices');
+    final notices = snapshot.data!['notices'] as List;
+    final notice = notices.cast<Map<String, dynamic>>().singleWhere(
+      (item) => item['id'] == 'n_002',
+    );
+    expect(notice['is_read'], false);
+  });
+
   test('read-all updates unread count', () async {
     final result = await dio.post<Map<String, dynamic>>('/notices/read-all');
     expect(result.data!['updated'], 1);

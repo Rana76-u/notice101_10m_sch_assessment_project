@@ -133,6 +133,27 @@ void main() {
     expect(restartedNotice.isRead, true);
   });
 
+  test(
+    'unread state remains unread after repository re-instantiation',
+    () async {
+      await repository.markRead('n_old');
+      await repository.markUnread('n_old');
+
+      final restartedPrefs = await SharedPreferences.getInstance();
+      final restartedLocal = NoticesLocalDataSource(restartedPrefs);
+      final restartedRepository = NoticesRepositoryImpl(
+        dio: repository.dio,
+        localDataSource: restartedLocal,
+      );
+      final snapshot = await restartedRepository.fetchNotices();
+      final restartedNotice = snapshot.notices.firstWhere(
+        (notice) => notice.id == 'n_old',
+      );
+
+      expect(restartedNotice.isRead, false);
+    },
+  );
+
   test('successful markAllRead persists all ids', () async {
     await repository.markAllRead(<String>{'n_new', 'n_old'});
     expect(await local.getOverrides(), <String, bool>{

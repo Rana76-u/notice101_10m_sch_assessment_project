@@ -31,6 +31,12 @@ state, 12 EN+BN notices, debug switch to fail next load/save once, light+dark, â
 ## Blockers
 None. T-001 was retried after the SDK became compliant and completed successfully.
 
+## T-081 swipe unread emulator verification
+- Direct adb access succeeded on `emulator-5554`.
+- Built and ran the latest source on the emulator; live swipe-to-unread, pull-to-refresh, force-stop, and relaunch all completed without a UI error.
+- Relaunch preserved the unread badge/count and resolved normally after the 5-second loading delay.
+- Added restart and mock-adapter regression coverage for swipe-to-unread persistence.
+
 ## T-054 offline verification
 - Automated fake-probe coverage confirms an offline fetch maps to `NetworkFailure`, reconnect succeeds, and Retry reload enters Loading before restoring data.
 - Manual airplane-mode/device verification remains a human action: disable connectivity, relaunch or refresh to confirm Error, reconnect, tap Retry, confirm skeleton then list.
